@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unidad 10: Implantación de sistemas operativos (II)</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+
+<body>
+    <header>
+        <h1>Unidad 10: Implantación de sistemas operativos (II)</h1>
+        <p class="subtitle">Afinando el sistema: Postinstalación, configuración y mantenimiento.</p>
+    </header>
+
+    <main>
+        <div class="sections-grid">
+            <!-- Section 1: Postinstalación -->
+            <div class="section-card" data-section="post-install">
+                <div class="icon-wrapper">🛠️</div>
+                <h3>1. Postinstalación</h3>
+                <p>Configuración inicial y controladores.</p>
+            </div>
+
+            <!-- Section 2: Gestión de Discos -->
+            <div class="section-card" data-section="disk-mgmt">
+                <div class="icon-wrapper">💽</div>
+                <h3>2. Gestión de discos</h3>
+                <p>Estructura física, lógica y particionamiento.</p>
+            </div>
+
+            <!-- Section 3: Gestión de Imágenes -->
+            <div class="section-card" data-section="disk-images">
+                <div class="icon-wrapper">💿</div>
+                <h3>3. Gestión de imágenes</h3>
+                <p>Copias, clonación y despliegue de discos.</p>
+            </div>
+
+            <!-- Section 4: Copias de Seguridad -->
+            <div class="section-card" data-section="backup">
+                <div class="icon-wrapper">🛡️</div>
+                <h3>4. Copias de seguridad</h3>
+                <p>Planificación y tipos de respaldo.</p>
+            </div>
+
+            <!-- Section 5: Sistemas RAID -->
+            <div class="section-card" data-section="raid">
+                <div class="icon-wrapper">🗄️</div>
+                <h3>5. Sistemas RAID</h3>
+                <p>Almacenamiento redundante y rendimiento.</p>
+            </div>
+
+            <!-- Section 6: Actividades -->
+            <div class="section-card" data-section="activities">
+                <div class="icon-wrapper">📝</div>
+                <h3>Actividades</h3>
+                <p>Ejercicios y prácticas de la unidad.</p>
+            </div>
+
+            <!-- Section 7: Prácticas -->
+            <div class="section-card card-wide" data-section="practicas">
+                <div class="icon-wrapper">🛠️</div>
+                <h3>Prácticas</h3>
+                <p>Enunciados de ejercicios prácticos de la unidad.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- SECTION 1: POSTINSTALACIÓN -->
+    <div class="content-view" id="post-install-view">
+        <button class="close-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Volver al Inicio
+        </button>
+
+        <div class="content-container">
+            <div class="content-header">
+                <h2>1. Postinstalación del sistema</h2>
+                <p>Operaciones rutinarias para afinar el sistema antes de instalar software de usuario.</p>
+            </div>
+
+            <section class="info-block">
+                <p>El sistema está listo para funcionar una vez que se ha instalado en el equipo pero, para afinar la configuración del sistema, conviene realizar una serie de operaciones rutinarias antes de comenzar con la instalación del software final.</p>
+            </section>
+
+            <!-- 1.1 Instalación de dispositivos -->
+            <section class="info-block">
+                <h3>1.1. Instalación de dispositivos</h3>
+                <p>Asegurar que todo el hardware sea reconocido correctamente por el sistema operativo.</p>
+
+                <div class="vertical-stack" style="display: flex; flex-direction: column; gap: 2rem; margin-top: 2rem;">
+                    <!-- Entorno Windows -->
+                    <div class="sub-card" style="border-top: none; border-left: 8px solid #0078d4; text-align: left; align-items: stretch; padding: 2.5rem; display: grid; grid-template-columns: 220px 1fr; gap: 2.5rem; width: 100%;">
+                        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; border-right: 1px solid #e2e8f0; padding-right: 2rem;">
+                            <img src="assets/windows-logo.jpg" alt="Windows Logo" style="width: 100%; max-width: 150px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                            <h4 style="color: #0078d4; text-align: center;">ENTORNO WINDOWS</h4>
+                        </div>
+                        
+                        <div>
+                            <p>Es probable que aparezcan <strong>dispositivos desconocidos</strong>. Esto ocurre cuando no hay controladores (drivers) compatibles en el repertorio del sistema.</p>
+                            
+                            <div class="alert alert-info" style="margin-top: 1.5rem; font-size: 1.1rem;">
+                                <strong>Dos situaciones comunes:</strong>
+                                <ul style="margin-top: 0.8rem; padding-left: 1.5rem;">
+                                    <li style="margin-bottom: 0.5rem;"><strong>Incompatibilidad:</strong> El fabricante no diseñó drivers para esta versión (se puede probar con versiones inferiores).</li>
+                                    <li><strong>Falta de drivers:</strong> Existen pero no están en el repertorio. Se encuentran en el CD/DVD original o en la web del fabricante.</li>
+                                </ul>
+                            </div>
+                            
+                            <p style="margin-top: 1.5rem;">La instalación se realiza desde el <strong>Administrador de dispositivos</strong> o mediante paquetes del fabricante.</p>
+                            
+                            <div style="margin-top: 2rem; background: #f1f5f9; padding: 1.5rem; border-radius: 12px; border: 1px dashed #94a3b8;">
+                                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                                    <div>
+                                        <p style="font-size: 1.05rem; font-weight: 700; color: #475569; margin-bottom: 0.2rem;">💻 Ventana del administrador de dispositivos</p>
+                                        <p style="font-size: 1rem; color: #64748b;">Acceso rápido: comando <code>devmgmt.msc</code></p>
+                                    </div>
+                                    <img src="assets/admin-dispo.png" alt="Administrador de Dispositivos Windows 10" style="width: 100%; max-width: 500px; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); align-self: center;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Entorno Linux -->
+                    <div class="sub-card" style="border-top: none; border-left: 8px solid #E95420; text-align: left; align-items: stretch; padding: 2.5rem; display: grid; grid-template-columns: 220px 1fr; gap: 2.5rem; width: 100%;">
+                        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; border-right: 1px solid #e2e8f0; padding-right: 2rem;">
+                            <img src="assets/linux-logo.png" alt="Linux Logo" style="width: 100%; max-width: 150px;">
+                            <h4 style="color: #E95420; text-align: center;">ENTORNO LINUX</h4>
+                        </div>
+                        
+                        <div>
+                            <p>Por lo general, Linux <strong>detecta todo el hardware</strong> automáticamente mediante su repertorio interno de controladores.</p>
+                            
+                            <ul class="check-list" style="margin-top: 1.5rem;">
+                                <li style="margin-bottom: 0.8rem;">Usa <strong>drivers genéricos</strong> cuando no hay específicos (suelen ser aceptables).</li>
+                                <li>Las excepciones críticas: tarjetas gráficas y algunos dispositivos inalámbricos.</li>
+                            </ul>
+
+                            <div class="alert alert-success" style="margin-top: 2rem; background: #fff7ed; border-left-color: #ea580c; color: #7c2d12; padding: 1.5rem;">
+                                <h5 style="margin-bottom: 0.5rem; color: #ea580c;">🛠️ Gestión en Linux</h5>
+                                <p>Linux <strong>no dispone de administrador de dispositivos</strong> visual. Para visualizarlos debemos utilizar la orden <code>lshw</code> o recurrir a programas como <strong>HardInfo</strong>.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="cc-violation" style="margin-top: 2rem; background: #fefce8; border-left-color: #eab308;">
+                    <h4 style="color: #854d0e;">💡 Debes tener en cuenta que...</h4>
+                    <p style="color: #854d0e;">Gracias al <strong>Plug-and-play</strong> la mayoría de los dispositivos son reconocidos y funcionan desde el momento de su conexión, pero para poder obtener todo su rendimiento es necesario que instales sus controladores específicos.</p>
+                </div>
+            </section>
+
+            <!-- 1.2 Actualizaciones y parches -->
+            <section class="info-block">
+                <h3>1.2. Actualizaciones y parches</h3>
+                <p>Mantener el sistema al día es fundamental para la seguridad y el rendimiento óptimo del equipo.</p>
+
+                <div class="vertical-stack" style="display: flex; flex-direction: column; gap: 2rem; margin-top: 2rem;">
+                    <!-- Windows Update -->
+                    <div class="sub-card" style="border-top: none; border-left: 8px solid #0078d4; text-align: left; align-items: stretch; padding: 2.5rem; display: grid; grid-template-columns: 220px 1fr; gap: 2.5rem; width: 100%;">
+                        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; border-right: 1px solid #e2e8f0; padding-right: 2rem;">
+                            <img src="assets/windows-logo.jpg" alt="Windows Logo" style="width: 100%; max-width: 150px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                            <h4 style="color: #0078d4; text-align: center;">WINDOWS UPDATE</h4>
+                        </div>
+                        
+                        <div>
+                            <p>Permite gestionar las actualizaciones del sistema y de otros productos Microsoft (como Office).</p>
+                            
+                            <div class="alert alert-info" style="margin-top: 1.5rem; font-size: 1.1rem; width: 100%;">
+                                <strong>Clasificación de actualizaciones:</strong>
+                                <ul style="margin-top: 0.8rem; list-style: none; padding-left: 0;">
+                                    <li style="margin-bottom: 0.8rem;">🔴 <strong>Importantes:</strong> Reparan problemas críticos de seguridad y estabilidad. ¡Instalar cuanto antes!</li>
+                                    <li style="margin-bottom: 0.8rem;">🟡 <strong>Recomendadas:</strong> Soluciones no críticas o mejoras de uso.</li>
+                                    <li style="margin-bottom: 0.8rem;">⚪ <strong>Opcionales:</strong> Mejoras de controladores o de uso (instalación manual).</li>
+                                </ul>
+                            </div>
+                            
+                            <div style="margin-top: 1.5rem; background: #f8fafc; padding: 1.2rem; border-radius: 12px; border: 1px solid #e2e8f0;">
+                                <h5 style="color: #0078d4;">📦 Service Packs</h5>
+                                <p style="font-size: 1.05rem;">Son bloques gratuitos de revisiones y correcciones acumuladas desde el lanzamiento, ofrecidos como parte del soporte técnico.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Linux Updates -->
+                    <div class="sub-card" style="border-top: none; border-left: 8px solid #E95420; text-align: left; align-items: stretch; padding: 2.5rem; display: grid; grid-template-columns: 220px 1fr; gap: 2.5rem; width: 100%;">
+                        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; border-right: 1px solid #e2e8f0; padding-right: 2rem;">
+                            <img src="assets/linux-logo.png" alt="Linux Logo" style="width: 100%; max-width: 150px;">
+                            <h4 style="color: #E95420; text-align: center;">ACTUALIZACIONES EN LINUX</h4>
+                        </div>
+                        
+                        <div>
+                            <p>Linux gestiona de forma centralizada tanto las actualizaciones del sistema como las de las aplicaciones instaladas.</p>
+                            
+                            <div class="alert alert-success" style="margin-top: 1.5rem; background: #fff7ed; border-left-color: #ea580c; color: #7c2d12; padding: 1.5rem; width: 100%;">
+                                <h5 style="color: #ea580c;">🛠️ Herramientas y Gestión</h5>
+                                <ul style="list-style: none; padding-left: 0;">
+                                    <li style="margin-bottom: 0.8rem;">⚙️ <strong>Gestor de actualizaciones:</strong> Permite elegir qué software y con qué frecuencia comprobar.</li>
+                                    <li style="margin-bottom: 0.8rem;">📦 <strong>Actualización del Kernel:</strong> Linux avisa cuando hay una nueva versión del "corazón" del sistema.</li>
+                                    <li style="margin-bottom: 0.8rem;">💻 <strong>Gestión Avanzada:</strong> Synaptic y comandos como <code>aptitude</code> y <code>apt-get</code>.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- 1.3 Puntos de restauración -->
+            <section class="info-block">
+                <h3>1.3. Puntos de restauración del sistema</h3>
+                <p>Mecanismos para "volver atrás en el tiempo" cuando algo falla tras un cambio en el sistema.</p>
+
+                <div class="vertical-stack" style="display: flex; flex-direction: column; gap: 2rem; margin-top: 2rem;">
+                    <!-- Windows Restore -->
+                    <div class="sub-card" style="border-top: none; border-left: 8px solid #0078d4; text-align: left; align-items: stretch; padding: 2.5rem; display: grid; grid-template-columns: 220px 1fr; gap: 2.5rem; width: 100%;">
+                        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; border-right: 1px solid #e2e8f0; padding-right: 2rem;">
+                            <img src="assets/windows-logo.jpg" alt="Windows Logo" style="width: 100%; max-width: 150px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+                            <h4 style="color: #0078d4; text-align: center;">RESTAURAR SISTEMA</h4>
+                        </div>
+                        
+                        <div>
+                            <p>El <strong>Punto de Restauración</strong> es una "foto" del estado de los archivos del sistema, programas instalados y el Registro de Windows.</p>
+                            
+                            <ul class="check-list" style="margin-top: 1.5rem;">
+                                <li><strong>¿Cuándo se crea?:</strong> De forma automática antes de instalaciones o actualizaciones, aunque también puede hacerse manualmente.</li>
+                                <li><strong>¿Qué NO afecta?:</strong> No borra ni modifica tus archivos personales (fotos, documentos, correos).</li>
+                                <li><strong>Utilidad:</strong> Si tras instalar un driver el equipo falla, puedes retornar al estado anterior exacto.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Linux Restore (Backup focus) -->
+                    <div class="sub-card" style="border-top: none; border-left: 8px solid #E95420; text-align: left; align-items: stretch; padding: 2.5rem; display: grid; grid-template-columns: 220px 1fr; gap: 2.5rem; width: 100%;">
+                        <div style="display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; border-right: 1px solid #e2e8f0; padding-right: 2rem;">
+                            <img src="assets/linux-logo.png" alt="Linux Logo" style="width: 100%; max-width: 150px;">
+                            <h4 style="color: #E95420; text-align: center;">RESTAURACIÓN EN LINUX</h4>
+                        </div>
+                        
+                        <div>
+                            <p>Linux <strong>no tiene una funcionalidad equivalente</strong> directa a los puntos de restauración de Windows integrada en el kernel.</p>
+                            
+                            <div class="alert alert-warning" style="margin-top: 1.5rem; background: #fffbeb; border-left-color: #f59e0b; color: #92400e; padding: 1.5rem; width: 100%;">
+                                <strong>⚠️ Recomendación técnica:</strong><br>
+                                Al no existir puntos de restauración automáticos, es vital realizar <strong>copias de seguridad (Backups)</strong> periódicas o usar herramientas externas como <em>Timeshift</em> antes de realizar cambios críticos.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 1.4 Usuarios del sistema -->
+            <section class="info-block">
+                <h3>1.4. Usuarios del sistema</h3>
+                <p>Gestión de identidades, permisos y niveles de control sobre el equipo.</p>
+
+                <div class="sub-card" style="margin-top: 2rem; border-top: 5px solid #6366f1; text-align: left; align-items: stretch; padding: 2rem;">
+                    <h4>Cuentas de usuario</h4>
+                    <p>Son colecciones de información que definen a qué archivos se puede acceder, qué cambios se pueden hacer y las preferencias personales (fondo, iconos, etc.).</p>
+                    
+                    <div class="sub-grid" style="margin-top: 2rem;">
+                        <div class="sub-card" style="background: #f1f5f9;">
+                            <span style="font-size: 2.5rem;">👤</span>
+                            <h5 style="margin-top: 1rem;">Estándar</h5>
+                            <p style="font-size: 1.05rem;">Permisos básicos para el uso diario. No puede modificar archivos del sistema.</p>
+                        </div>
+                        <div class="sub-card" style="background: #e0f2fe; border-color: #7dd3fc;">
+                            <span style="font-size: 2.5rem;">🔑</span>
+                            <h5 style="margin-top: 1rem;">Administrador</h5>
+                            <p style="font-size: 1.05rem;">Control total sobre el equipo. Puede instalar software y cambiar configuraciones críticas.</p>
+                        </div>
+                        <div class="sub-card" style="background: #f8fafc;">
+                            <span style="font-size: 2.5rem;">👥</span>
+                            <h5 style="margin-top: 1rem;">Invitado</h5>
+                            <p style="font-size: 1.05rem;">Acceso puntual y restringido. No guarda cambios permanentes en el perfil.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control de cuentas y elevación -->
+                <div class="sub-card" style="margin-top: 2.5rem; border-top: 5px solid #ef4444; text-align: left; align-items: stretch; padding: 2rem;">
+                    <h4>🛡️ Control de cuentas de usuario (UAC)</h4>
+                    <p>Mecanismo de seguridad para impedir cambios involuntarios. Obliga a <strong>elevar privilegios</strong> para acciones críticas.</p>
+
+                    <div class="table-container" style="margin-top: 1.5rem;">
+                        <table class="comparative-table table-2-col">
+                            <thead>
+                                <tr>
+                                    <th>SISTEMA</th>
+                                    <th>MÉTODO DE ELEVACIÓN</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><strong>Windows</strong></td>
+                                    <td>Opción <strong>"Ejecutar como administrador"</strong> (click derecho).</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Linux</strong></td>
+                                    <td>Uso del comando <strong><code>sudo</code></strong> en la terminal.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="cc-violation" style="margin-top: 2rem; background: #eff6ff; border-left-color: #3b82f6;">
+                    <h4 style="color: #1e40af;">💡 Debes saber que en Linux...</h4>
+                    <p style="color: #1e40af;">El usuario con máximo poder absoluto se denomina <strong>root</strong> (o superusuario). Por seguridad, no se recomienda trabajar directamente como root, sino usar <code>sudo</code> para acciones puntuales.</p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- SECTION 2: GESTIÓN DE DISCOS -->
+    <div class="content-view" id="disk-mgmt-view">
+        <button class="close-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Volver al Inicio
+        </button>
+
+        <div class="content-container">
+            <div class="content-header">
+                <h2>2. Gestión de discos</h2>
+                <p>Entender cómo se organiza la información desde el hardware hasta el sistema de archivos.</p>
+            </div>
+
+            <!-- 2.1 Estructura del disco -->
+            <section class="info-block">
+                <h3>2.1. Estructura del disco</h3>
+                
+                <!-- Estructura Física -->
+                <div class="sub-card" style="border-top: 5px solid #3498db; text-align: left; padding: 2rem; margin-bottom: 2rem;">
+                    <h4 style="color: #3498db; margin-bottom: 1.5rem;">📁 Estructura Física</h4>
+                    <p>El disco duro es un dispositivo mecánico complejo compuesto por varios elementos clave:</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; align-items: center;">
+                        <div class="diagram-container" style="background: white; padding: 1rem; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05);">
+                            <!-- SVG HDD DIAGRAM -->
+                            <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg" style="width: 100%; height: auto;">
+                                <!-- Platters -->
+                                <ellipse cx="200" cy="180" rx="150" ry="70" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+                                <ellipse cx="200" cy="160" rx="150" ry="70" fill="#e2e8f0" stroke="#64748b" stroke-width="2"/>
+                                <ellipse cx="200" cy="140" rx="150" ry="70" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+                                
+                                <!-- Center Spindle -->
+                                <rect x="195" y="100" width="10" height="100" fill="#475569"/>
+                                
+                                <!-- Track highlight -->
+                                <ellipse cx="200" cy="140" rx="100" ry="46" fill="none" stroke="#2ecc71" stroke-width="3" stroke-dasharray="5,5"/>
+                                
+                                <!-- Sector highlight -->
+                                <path d="M 200 140 L 300 140 A 100 46 0 0 1 270 175 Z" fill="rgba(46, 204, 113, 0.2)" stroke="#27ae60" stroke-width="1"/>
+                                
+                                <!-- Head/Arm -->
+                                <rect x="320" y="120" width="10" height="80" fill="#1e293b" transform="rotate(-30, 320, 120)"/>
+                                <circle cx="250" cy="150" r="5" fill="#ef4444"/> <!-- Head point -->
+                                
+                                <!-- Labels -->
+                                <text x="200" y="270" text-anchor="middle" font-size="14" font-weight="bold" fill="#475569">Anatomía de un HDD</text>
+                                <text x="50" y="140" font-size="10" fill="#64748b">Platos (Caras)</text>
+                                <text x="255" y="125" font-size="10" fill="#27ae60">Pista (Anillo)</text>
+                                <text x="280" y="195" font-size="10" fill="#27ae60">Sector</text>
+                                <text x="260" y="160" font-size="10" fill="#ef4444">Cabeza</text>
+                            </svg>
+                        </div>
+                        
+                        <div style="font-size: 1.1rem;">
+                            <ul style="list-style: none; padding: 0;">
+                                <li style="margin-bottom: 1rem;"><strong>🔹 Discos y Caras:</strong> Un HDD tiene uno o varios platos. Cada plato tiene dos caras.</li>
+                                <li style="margin-bottom: 1rem;"><strong>🔹 Cabezas:</strong> El número de cabezas coincide con las caras útiles (lectura/escritura).</li>
+                                <li style="margin-bottom: 1rem;"><strong>🔹 Pista:</strong> Anillos concéntricos en cada cara.</li>
+                                <li style="margin-bottom: 1rem;"><strong>🔹 Cilindro:</strong> Conjunto de la misma pista en todas las caras.</li>
+                                <li style="margin-bottom: 1rem;"><strong>🔹 Sector:</strong> Unidad mínima de lectura/escritura (fijo). <strong>Capacidad: 0,5 KB</strong>.</li>
+                                <li style="margin-bottom: 1rem;"><strong>🔹 Clúster:</strong> Conjunto de sectores contiguos (unidad mínima de almacenamiento lógico).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="alert alert-info" style="margin-top: 1.5rem;">
+                        <strong>📍 Localización de información:</strong> Se identifica mediante el orden <strong>CABEZA → CILINDRO → SECTOR</strong>. 
+                        <br>Las cabezas y cilindros empiezan en <strong>0</strong>, los sectores en <strong>1</strong> (Primer bloque: <strong>0-0-1</strong>).
+                    </div>
+                </div>
+
+                <!-- Estructura Lógica -->
+                <div class="sub-card" style="border-top: 5px solid #9b59b6; text-align: left; padding: 2rem;">
+                    <h4 style="color: #9b59b6; margin-bottom: 1.5rem;">⚙️ Estructura Lógica</h4>
+                    <p>Cómo el software interpreta el espacio físico del disco.</p>
+
+                    <div class="sub-grid" style="margin-top: 2rem;">
+                        <!-- MBR -->
+                        <div class="sub-card" style="background: #fdf4ff; border-color: #f5d0fe;">
+                            <h5>MBR (Master Boot Record)</h5>
+                            <p style="font-size: 1rem; margin-top: 0.5rem;">Primer sector del disco. Contiene la <strong>Tabla de Particiones</strong> y el <strong>Bootstrap</strong> (programa de inicio).</p>
+                            <div style="margin-top: 1rem; font-size: 1.1rem; background: white; padding: 0.5rem; border-radius: 4px;">
+                                <strong>Ejemplos Bootstrap:</strong><br>
+                                • NTLDR (Windows)<br>
+                                • LILO / GRUB (Linux)<br>
+                                • PXE (Arranque por red)
+                            </div>
+                        </div>
+
+                        <!-- Espacio Particionado -->
+                        <div class="sub-card" style="background: #f0fdf4; border-color: #bcf3d1;">
+                            <h5>Espacio Particionado</h5>
+                            <p style="font-size: 1rem; margin-top: 0.5rem;">Tiene asignado un <strong>sistema de archivos</strong>. Puede contener datos y programas.</p>
+                            <span class="badge" style="background: #27ae60; color: white; padding: 2px 8px; border-radius: 4px; font-size: 1.05rem;">Letra de Unidad (C:, D:...)</span>
+                        </div>
+
+                        <!-- Espacio sin Particionar -->
+                        <div class="sub-card" style="background: #fff1f2; border-color: #fecdd3;">
+                            <h5>Espacio sin Particionar</h5>
+                            <p style="font-size: 1rem; margin-top: 0.5rem;">Zona <strong>no accesible</strong> hasta que se particione y se le asigne un sistema de archivos. No puede contener datos.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2.2 Partición de discos -->
+                <div class="sub-card" style="border-top: 5px solid #e67e22; text-align: left; padding: 2rem; margin-top: 2rem;">
+                    <h4 style="color: #e67e22; margin-bottom: 1.5rem;">📐 2.2. Partición de discos</h4>
+                    <p>Un disco duro físico puede dividirse en varias <strong>unidades lógicas</strong> independientes denominadas particiones.</p>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+                        <div style="background: #fff7ed; padding: 1.5rem; border-radius: 12px; border: 1px solid #ffedd5;">
+                            <h5 style="color: #c2410c;">Tabla de Particiones</h5>
+                            <p style="font-size: 1.05rem; margin-top: 0.5rem;">Ubicada en el <strong>MBR</strong>, controla el registro de todas las divisiones del disco. Es el "mapa" que le dice al sistema dónde empieza y termina cada unidad.</p>
+                        </div>
+                        <div style="background: #f0fdfa; padding: 1.5rem; border-radius: 12px; border: 1px solid #ccfbf1;">
+                            <h5 style="color: #0f766e;">Partición Activa</h5>
+                            <p style="font-size: 1.05rem; margin-top: 0.5rem;">Es la partición marcada para el arranque. El <strong>bootstrap</strong> se dirige directamente a ella para iniciar el sistema operativo.</p>
+                        </div>
+                    </div>
+
+                    <!-- Esquemas de partición -->
+                    <div style="margin-top: 2rem;">
+                        <h5 style="margin-bottom: 1rem;">Esquemas lógicos de particionamiento:</h5>
+                        <div style="display: flex; flex-direction: column; gap: 1rem;">
+                            <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+                                <div style="background: #e2e8f0; padding: 0.5rem 1rem; font-weight: bold; font-size: 1.1rem;">EJEMPLO: PARTICIONES PRIMARIAS</div>
+                                <div style="display: flex; height: 40px; text-align: center; color: white; font-size: 1.1rem; line-height: 40px;">
+                                    <div style="width: 25%; background: #3498db; border-right: 1px solid white;">Primaria 1</div>
+                                    <div style="width: 25%; background: #3498db; border-right: 1px solid white;">Primaria 2</div>
+                                    <div style="width: 25%; background: #3498db; border-right: 1px solid white;">Primaria 3</div>
+                                    <div style="width: 25%; background: #94a3b8;">Sin asignar</div>
+                                </div>
+                            </div>
+                            <div style="background: white; border: 1px solid #e2e8f0; border-radius: 8px; overflow: hidden;">
+                                <div style="background: #e2e8f0; padding: 0.5rem 1rem; font-weight: bold; font-size: 1.1rem;">EJEMPLO: PARTICIÓN EXTENDIDA CON LÓGICAS</div>
+                                <div style="display: flex; height: 60px; text-align: center; color: white; font-size: 1.1rem;">
+                                    <div style="width: 25%; background: #3498db; border-right: 1px solid white; line-height: 60px;">Primaria 1</div>
+                                    <div style="width: 75%; background: #f39c12; padding: 5px;">
+                                        <div style="font-size: 1rem; margin-bottom: 5px;">Partición Extendida</div>
+                                        <div style="display: flex; gap: 2px; height: 25px; line-height: 25px;">
+                                            <div style="flex: 1; background: #d35400;">Lógica A</div>
+                                            <div style="flex: 1; background: #d35400;">Lógica B</div>
+                                            <div style="flex: 1; background: #d35400;">Lógica C</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2.3 Sistemas de archivos -->
+                <div class="sub-card" style="border-top: 5px solid #2ecc71; text-align: left; padding: 2rem; margin-top: 2rem;">
+                    <h4 style="color: #2ecc71; margin-bottom: 1.5rem;">📂 2.3. Sistemas de archivos</h4>
+                    <p>El sistema de archivos es la estructura que utiliza una partición para organizar y almacenar los datos. El proceso de asignarlo se llama <strong>formatear</strong>.</p>
+                    
+                    <div class="alert alert-info" style="margin: 1.5rem 0;">
+                        <strong>⚠️ Criterios de elección:</strong> Depende del S.O., el tamaño de los archivos (límites de GB/TB) y la compatibilidad entre equipos.
+                    </div>
+
+                    <div class="vertical-stack" style="display: flex; flex-direction: column; gap: 1.5rem; margin-top: 2rem;">
+                        <!-- FAT -->
+                        <div class="sub-card" style="border-left: 5px solid #f1c40f; background: #fefce8;">
+                            <h5 style="color: #854d0e;">💾 Sistema FAT (File Allocation Table)</h5>
+                            <p style="font-size: 1.05rem;">Desarrollado para Windows, compatible con Linux. Aloja la tabla en los primeros sectores y guarda una copia por seguridad.</p>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem;">
+                                <div style="font-size: 1rem;">
+                                    <strong>Versiones:</strong> FAT12, FAT16, FAT32.
+                                </div>
+                                <div style="font-size: 1rem; color: #ef4444;">
+                                    <strong>Desventajas críticas:</strong>
+                                    <ul style="padding-left: 1.2rem; margin-top: 0.5rem;">
+                                        <li>Fragmentación constante (ralentiza el disco).</li>
+                                        <li>Inseguro ante fallos eléctricos inesperados.</li>
+                                        <li>Archivo máx: <strong>4 GB</strong>.</li>
+                                        <li>Partición máx: <strong>32 GB</strong>.</li>
+                                        <li>Sin permisos de seguridad avanzados.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- NTFS -->
+                        <div class="sub-card" style="border-left: 5px solid #3498db; background: #f0f9ff;">
+                            <h5 style="color: #0369a1;">💎 Sistema NTFS (New Technology File System)</h5>
+                            <p style="font-size: 1.05rem;">Estándar moderno para Windows (NT hasta Win 10). Compatible con Linux.</p>
+                            <ul class="check-list" style="margin-top: 1rem; font-size: 1rem;">
+                                <li><strong>Journaling:</strong> Registro de transacciones para recuperar datos en caso de fallo.</li>
+                                <li><strong>Capacidad:</strong> Hasta 256 TB (se recomienda no pasar de 2 TB).</li>
+                                <li><strong>Seguridad:</strong> Soporta permisos y cifrado de archivos.</li>
+                            </ul>
+                            <div class="alert alert-warning" style="margin-top: 1rem; font-size: 1.1rem; padding: 0.5rem 1rem;">
+                                <strong>Nota:</strong> Consume mucho espacio para gestión. No recomendado para discos &lt; 10 GB.
+                            </div>
+                        </div>
+
+                        <!-- ReFS (Extra Info) -->
+                        <div class="sub-card" style="border-left: 5px solid #8b5cf6; background: #f5f3ff;">
+                            <h5 style="color: #5b21b6;">🛡️ Sistema ReFS (Resilient File System)</h5>
+                            <p style="font-size: 1.05rem;">Mejora a NTFS diseñado para maximizar la disponibilidad de los datos y la integridad.</p>
+                            <div class="alert alert-success" style="margin-top: 1rem; background: #ede9fe; border-left-color: #8b5cf6; color: #4c1d95; font-size: 1rem;">
+                                <strong>Detección y Reparación:</strong> Detecta daños de manera confiable y puede reparar automáticamente los daños detectados utilizando copias alternativas de los mismos.
+                            </div>
+                        </div>
+
+                        <!-- EXT4 -->
+                        <div class="sub-card" style="border-left: 5px solid #e74c3c; background: #fef2f2;">
+                            <h5 style="color: #991b1b;">🐧 Sistemas Extendidos (ext2, ext3, ext4)</h5>
+                            <p style="font-size: 1.05rem;">Nativo de Linux, <strong>incompatible con Windows</strong>. Cada versión mejora a la anterior.</p>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 1rem;">
+                                <ul class="check-list" style="font-size: 1rem;">
+                                    <li><strong>ext4:</strong> Archivos de 16 TB / Particiones de 1 EB.</li>
+                                    <li><strong>Journaling:</strong> Incluido desde ext3.</li>
+                                </ul>
+                                <div style="background: #fee2e2; padding: 1rem; border-radius: 8px; border: 1px solid #fecaca;">
+                                    <strong style="color: #b91c1c;">⚡ Concepto SWAP:</strong>
+                                    <p style="font-size: 1.1rem; margin-top: 0.3rem;">Espacio de intercambio en disco que Linux usa como "extensión" de la memoria RAM cuando esta se llena.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <!-- 2.4 Operaciones sobre particiones -->
+            <section class="info-block">
+                <h3>2.4. Operaciones sobre particiones</h3>
+                <p>Para gestionar estas operaciones utilizaremos herramientas especializadas como <strong>EaseUS Partition Master</strong>, en su versión gratuita.</p>
+
+                <!-- 2.4.1 Creación -->
+                <div class="sub-card" style="border-top: 5px solid #f39c12; text-align: left; padding: 2rem; margin-top: 2rem;">
+                    <h4 style="color: #f39c12; margin-bottom: 1.5rem;">⚙️ 2.4.1. Creación de particiones</h4>
+                
+                <div class="sub-grid">
+                    <!-- Partición Primaria -->
+                    <div class="sub-card" style="border-top: 5px solid #3498db; text-align: left; align-items: flex-start;">
+                        <h4 style="color: #3498db;">🟦 Partición Primaria</h4>
+                        <p>Requiere espacio libre (no asignado). En un disco nuevo, puede ocupar todo el espacio.</p>
+                        <div class="alert alert-info" style="width: 100%; margin-top: 1rem;">
+                            <strong>Límite MBR:</strong> Máximo 4 primarias o 3 primarias + 1 extendida.
+                        </div>
+                        <div style="background: #fefce8; padding: 1rem; border-radius: 8px; border-left: 4px solid #eab308; margin-top: 1rem; width: 100%;">
+                            <strong>⚠️ Límite de arranque:</strong> Si contiene un S.O., su inicio no puede superar los primeros <strong>2 GB</strong> del disco.
+                        </div>
+                    </div>
+
+                    <!-- Partición Lógica -->
+                    <div class="sub-card" style="border-top: 5px solid #e67e22; text-align: left; align-items: flex-start;">
+                        <h4 style="color: #e67e22;">🟧 Partición Lógica</h4>
+                        <p>Debe estar contenida en una <strong>Partición Extendida</strong>. EaseUS la crea automáticamente al generar la primera lógica.</p>
+                        <p style="margin-top: 1rem;">No hay límite práctico para el número de particiones lógicas en una extendida.</p>
+                    </div>
+                </div>
+
+                <!-- Procedimiento -->
+                <div class="sub-card" style="margin-top: 2rem; background: #f8fafc; text-align: left; align-items: flex-start;">
+                    <h5 style="margin-bottom: 1rem;">📝 Proceso de creación (EaseUS):</h5>
+                    <ol style="padding-left: 1.5rem;">
+                        <li style="margin-bottom: 0.5rem;">Click derecho sobre espacio <strong>Unallocated</strong>.</li>
+                        <li style="margin-bottom: 0.5rem;">Elegir <strong>"Create Partition"</strong>.</li>
+                        <li style="margin-bottom: 0.5rem;">Fijar: Etiqueta, tipo, letra de unidad, sistema de archivos y tamaño.</li>
+                    </ol>
+                </div>
+
+                <!-- Diagramas -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem;">
+                    <div>
+                        <p style="font-size: 1.1rem; font-weight: 700; margin-bottom: 5px; color: #64748b;">ESQUEMA: 1 PARTICIÓN PRIMARIA</p>
+                        <div style="display: flex; height: 40px; border: 1px solid #e2e8f0; border-radius: 6px; overflow: hidden;">
+                            <div style="width: 70%; background: #3498db; color: white; line-height: 40px; text-align: center; font-size: 1.1rem;">Primaria (C:)</div>
+                            <div style="flex: 1; background: #f1f5f9; color: #94a3b8; line-height: 40px; text-align: center; font-size: 1.1rem;">Libre</div>
+                        </div>
+                    </div>
+                    <div>
+                        <p style="font-size: 1.1rem; font-weight: 700; margin-bottom: 5px; color: #64748b;">ESQUEMA: 1 PRIMARIA + 3 LÓGICAS</p>
+                        <div style="display: flex; height: 40px; border: 1px solid #e2e8f0; border-radius: 6px; overflow: hidden;">
+                            <div style="width: 30%; background: #3498db; border-right: 1px solid white; color: white; line-height: 40px; text-align: center; font-size: 1rem;">Primaria</div>
+                            <div style="flex: 1; display: flex; background: #f59e0b; padding: 2px;">
+                                <div style="flex: 1; background: #ea580c; border-right: 1px solid white; color: white; line-height: 36px; text-align: center; font-size: 0.6rem;">Lóg.1</div>
+                                <div style="flex: 1; background: #ea580c; border-right: 1px solid white; color: white; line-height: 36px; text-align: center; font-size: 0.6rem;">Lóg.2</div>
+                                <div style="flex: 1; background: #ea580c; color: white; line-height: 36px; text-align: center; font-size: 0.6rem;">Lóg.3</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2.4.2 Redimensión -->
+            <section class="info-block">
+                <h3>2.4.2. Redimensión y desplazamiento</h3>
+                <p>Acciones para ajustar el espacio cuando una partición se queda pequeña o es demasiado grande.</p>
+                
+                <div class="alert alert-info" style="margin-top: 1.5rem;">
+                    <strong>Regla fundamental:</strong> Para aumentar el tamaño, debe existir <strong>espacio libre contiguo</strong>. Si no lo está, hay que <strong>desplazar</strong> las particiones.
+                </div>
+
+                <div class="sub-card" style="margin-top: 1.5rem; text-align: left; align-items: flex-start;">
+                    <h5>🔄 Cómo realizarlo:</h5>
+                    <ul class="check-list" style="margin-top: 1rem;">
+                        <li>Click derecho -> <strong>Resize/Move Partition</strong>.</li>
+                        <li>Arrastrar las flechas en los límites visuales de la partición.</li>
+                        <li>Desplazar la partición entera si el espacio libre está en el otro extremo.</li>
+                    </ul>
+                </div>
+
+                <!-- Esquemas Visuales -->
+                <div class="sub-card" style="margin-top: 2rem; text-align: left; align-items: flex-start; border-top: 5px solid #27ae60;">
+                    <h5 style="color: #27ae60; margin-bottom: 1.5rem;">Esquemas Visuales de Operaciones</h5>
+                    
+                    <!-- Ejemplo 1: Redimensión Directa -->
+                    <div style="margin-bottom: 2rem; width: 100%;">
+                        <p style="font-size: 1rem; font-weight: 700; margin-bottom: 5px; color: #64748b;">1. REDIMENSIÓN DIRECTA (Espacio contiguo)</p>
+                        <p style="font-size: 1.1rem; margin-bottom: 10px; color: #718096;">La partición C: se amplía aprovechando el espacio libre adyacente.</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <!-- Antes -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 1.05rem; color: #94a3b8; width: 45px; font-weight: bold;">ANTES</span>
+                                <div style="display: flex; height: 30px; flex: 1; border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden;">
+                                    <div style="width: 40%; background: #3498db; color: white; line-height: 30px; text-align: center; font-size: 1.05rem; border-right: 1px solid white;">C: (Lleno)</div>
+                                    <div style="width: 30%; background: #f1f5f9; color: #94a3b8; line-height: 30px; text-align: center; font-size: 1.05rem; border-right: 1px solid white;">Libre</div>
+                                    <div style="width: 30%; background: #f39c12; color: white; line-height: 30px; text-align: center; font-size: 1.05rem;">D: (Datos)</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Después -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 1.05rem; color: #2ecc71; width: 45px; font-weight: bold;">LUEGO</span>
+                                <div style="display: flex; height: 30px; flex: 1; border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden;">
+                                    <div style="width: 70%; background: #3498db; color: white; line-height: 30px; text-align: center; font-size: 1.05rem; border-right: 1px dashed white; box-shadow: inset 0 0 10px rgba(0,0,0,0.2);">C: (Ampliado)</div>
+                                    <div style="width: 30%; background: #f39c12; color: white; line-height: 30px; text-align: center; font-size: 1.05rem;">D: (Datos)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Ejemplo 2: Desplazamiento -->
+                    <div style="width: 100%;">
+                        <p style="font-size: 1rem; font-weight: 700; margin-bottom: 5px; color: #64748b;">2. DESPLAZAMIENTO (Espacio no contiguo)</p>
+                        <p style="font-size: 1.1rem; margin-bottom: 10px; color: #718096;">Queremos ampliar C:, pero el espacio libre está al otro lado de D:. Primero hay que mover D:.</p>
+                        
+                        <div style="display: flex; flex-direction: column; gap: 8px;">
+                            <!-- Paso 1 -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 1.05rem; color: #94a3b8; width: 45px; font-weight: bold;">PASO 1</span>
+                                <div style="display: flex; height: 30px; flex: 1; border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden;">
+                                    <div style="width: 40%; background: #3498db; color: white; line-height: 30px; text-align: center; font-size: 1.05rem; border-right: 1px solid white;">C: (Lleno)</div>
+                                    <div style="width: 30%; background: #f39c12; color: white; line-height: 30px; text-align: center; font-size: 1.05rem; border-right: 1px solid white;">D: (Datos)</div>
+                                    <div style="width: 30%; background: #f1f5f9; color: #94a3b8; line-height: 30px; text-align: center; font-size: 1.05rem;">Libre</div>
+                                </div>
+                            </div>
+                            
+                            <!-- Paso 2 -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 1.05rem; color: #e67e22; width: 45px; font-weight: bold;">PASO 2</span>
+                                <div style="display: flex; height: 30px; flex: 1; border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden;">
+                                    <div style="width: 40%; background: #3498db; color: white; line-height: 30px; text-align: center; font-size: 1.05rem; border-right: 1px solid white;">C: (Lleno)</div>
+                                    <div style="width: 30%; background: #f1f5f9; color: #94a3b8; line-height: 30px; text-align: center; font-size: 1.05rem; border-right: 1px solid white; box-shadow: inset 0 0 5px rgba(0,0,0,0.1);">Libre</div>
+                                    <div style="width: 30%; background: #f39c12; color: white; line-height: 30px; text-align: center; font-size: 1.05rem;">D: Movido -></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Paso 3 -->
+                            <div style="display: flex; align-items: center; gap: 10px;">
+                                <span style="font-size: 1.05rem; color: #2ecc71; width: 45px; font-weight: bold;">PASO 3</span>
+                                <div style="display: flex; height: 30px; flex: 1; border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden;">
+                                    <div style="width: 70%; background: #3498db; color: white; line-height: 30px; text-align: center; font-size: 1.05rem; border-right: 1px dashed white; box-shadow: inset 0 0 10px rgba(0,0,0,0.2);">C: (Ampliado)</div>
+                                    <div style="width: 30%; background: #f39c12; color: white; line-height: 30px; text-align: center; font-size: 1.05rem;">D: (Datos)</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2.4.3 Espacio no asignado -->
+            <section class="info-block">
+                <h3>2.4.3. Uso de espacio no asignado</h3>
+                <p>El espacio sin asignar es espacio desaprovechado que debe ser redistribuido.</p>
+                
+                <div class="sub-card" style="margin-top: 1.5rem; text-align: left; align-items: flex-start; border-left: 5px solid #ef4444;">
+                    <h4 style="color: #ef4444;">⚠️ Limitaciones Importantes</h4>
+                    <ul class="check-list" style="margin-top: 1rem;">
+                        <li>Solo es posible asignar espacio a particiones del <strong>mismo disco físico</strong>.</li>
+                        <li>No se puede mover espacio libre entre el Disco 0 y el Disco 1.</li>
+                        <li>Su asignación sigue los mismos pasos que la redimensión.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 2.4.4 Fusión -->
+            <section class="info-block">
+                <h3>2.4.4. Fusión de particiones</h3>
+                <p>Permite unir dos particiones contiguas con sistemas de archivos compatibles para sumar su tamaño.</p>
+
+                <div class="sub-grid" style="margin-top: 1.5rem;">
+                    <div class="sub-card" style="background: #fdf2f8; border-color: #fbcfe8; text-align: left; align-items: flex-start;">
+                        <h4 style="color: #db2777;">🔄 Fusión Directa</h4>
+                        <p style="font-size: 1.05rem; margin-top: 0.5rem;">Convierte ambas a un sistema de archivos común decidido al inicio. Mantiene los datos.</p>
+                    </div>
+                    <div class="sub-card" style="background: #f1f5f9; border-color: #cbd5e1; text-align: left; align-items: flex-start;">
+                        <h4 style="color: #475569;">❌ Fusión Indirecta (EaseUS Free)</h4>
+                        <p style="font-size: 1.05rem; margin-top: 0.5rem;">La versión gratuita no permite fusionar directamente. Hay que eliminar una partición y asignar ese espacio libre a la otra.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2.4.5 Copia -->
+            <section class="info-block">
+                <h3>2.4.5. Copia de particiones</h3>
+                <p>Genera una réplica exacta (tamaño, sistema de archivos, contenido) en otro espacio libre.</p>
+
+                <div class="sub-card" style="margin-top: 1.5rem; text-align: left; align-items: flex-start; border-top: 5px solid #8b5cf6;">
+                    <h4 style="color: #8b5cf6;">📋 Pasos y Detalles</h4>
+                    <ul class="check-list" style="margin-top: 1rem; font-size: 1.05rem;">
+                        <li><strong>Origen y Destino:</strong> Selecciona la partición a copiar y luego el espacio <em>No asignado</em> de destino (incluso en otro disco físico).</li>
+                        <li><strong>Requisitos de espacio:</strong> El espacio de destino debe ser agrupado y tener el tamaño adecuado.</li>
+                        <li><strong>Información visible:</strong> Tamaño total, espacio usado/libre, y espacio no asignado alrededor.</li>
+                        <li><strong>Ajustes finales:</strong> Puedes modificar el tamaño máximo/mínimo en el destino, asignar nueva letra y etiqueta.</li>
+                    </ul>
+                </div>
+
+                <!-- Esquema Visual Copia -->
+                <div class="sub-card" style="margin-top: 2rem; border-top: 5px solid #8b5cf6; text-align: left; width: 100%;">
+                    <h5 style="color: #8b5cf6; margin-bottom: 1.5rem;">🖼️ Esquema: Copia a espacio sin asignar en otro disco</h5>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <!-- Disco 1 -->
+                        <div>
+                            <p style="font-size: 1.05rem; font-weight: bold; color: #64748b; margin-bottom: 5px;">DISCO ORIGEN (Disco 0)</p>
+                            <div style="display: flex; height: 35px; border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden;">
+                                <div style="width: 30%; background: #3498db; color: white; line-height: 35px; text-align: center; font-size: 1.05rem; border-right: 1px solid white;">C: (S.O.)</div>
+                                <div style="width: 40%; background: #e67e22; color: white; line-height: 35px; text-align: center; font-size: 1.05rem; border-right: 1px solid white; box-shadow: inset 0 0 0 3px #8b5cf6;">D: (Datos a copiar)</div>
+                                <div style="width: 30%; background: #f1f5f9; color: #94a3b8; line-height: 35px; text-align: center; font-size: 1.05rem;">Libre</div>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; color: #8b5cf6; font-size: 1.2rem; font-weight: bold;">
+                            ↓ <em>Copiando partición D: ...</em> ↓
+                        </div>
+                        
+                        <!-- Disco 2 -->
+                        <div>
+                            <p style="font-size: 1.05rem; font-weight: bold; color: #64748b; margin-bottom: 5px;">DISCO DESTINO (Disco 1)</p>
+                            <div style="display: flex; height: 35px; border: 1px solid #e2e8f0; border-radius: 4px; overflow: hidden;">
+                                <div style="width: 20%; background: #3498db; color: white; line-height: 35px; text-align: center; font-size: 1.05rem; border-right: 1px solid white;">E: (Backup)</div>
+                                <div style="width: 40%; background: #e67e22; color: white; line-height: 35px; text-align: center; font-size: 1.05rem; border-right: 1px dashed white; opacity: 0.9;">F: (Copia de D:)</div>
+                                <div style="width: 40%; background: #f1f5f9; color: #94a3b8; line-height: 35px; text-align: center; font-size: 1.05rem;">Espacio Libre (Reducido)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2.4.6 Eliminación y Recuperación -->
+            <section class="info-block">
+                <h3>2.4.6. Eliminación y recuperación de particiones</h3>
+                
+                <div class="sub-grid">
+                    <!-- Eliminación -->
+                    <div class="sub-card" style="border-top: 5px solid #ef4444; text-align: left; align-items: flex-start;">
+                        <h4 style="color: #ef4444;">🗑️ Eliminación</h4>
+                        <p style="font-size: 1.05rem; margin-top: 0.5rem;">Destruye los datos sobrescribiendo los sectores del disco.</p>
+                        <div class="alert alert-warning" style="margin-top: 1rem; font-size: 1.1rem; padding: 0.8rem; width: 100%;">
+                            <strong>Peligro colateral:</strong> Eliminar una partición puede alterar las letras de unidad del resto, rompiendo rutas de programas.
+                        </div>
+                        <ul class="check-list" style="margin-top: 1rem; font-size: 1rem;">
+                            <li>Menú superior: «Eliminar partición»</li>
+                            <li>Click derecho: «Eliminar»</li>
+                        </ul>
+                    </div>
+
+                    <!-- Recuperación -->
+                    <div class="sub-card" style="border-top: 5px solid #10b981; text-align: left; align-items: flex-start; background: #f0fdf4;">
+                        <h4 style="color: #10b981;">🚑 Recuperación</h4>
+                        <p style="font-size: 1.05rem; margin-top: 0.5rem;">Permite intentar rescatar una partición borrada por error.</p>
+                        <p style="font-size: 1rem; margin-top: 1rem; color: #065f46;"><strong>Nota:</strong> Esta opción tiene fuertes restricciones y solo funciona con garantías en casos concretos (si no se ha reescrito encima de ese espacio).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2.4.7 Conversión -->
+            <section class="info-block">
+                <h3>2.4.7. Conversión de particiones</h3>
+                <p>Consiste en modificar características estructurales de la partición sin perder los datos.</p>
+
+                <div class="sub-grid" style="margin-top: 1.5rem;">
+                    <div class="sub-card" style="background: #f8fafc; border-color: #cbd5e1; text-align: left; align-items: flex-start;">
+                        <h4 style="color: #3b82f6;">📁 De Sistema de Archivos</h4>
+                        <p style="font-size: 1rem; margin-top: 0.5rem;">Cambiar el formato lógico (ej. FAT a NTFS).</p>
+                        <ul class="check-list" style="margin-top: 1rem; font-size: 1.1rem;">
+                            <li>Entre sistemas Windows (FAT ↔ NTFS) tiene limitaciones de espacio o seguridad.</li>
+                            <li>Entre Windows y Linux es muy complejo.</li>
+                            <li>No permite convertir entre particiones ext de Linux directamente.</li>
+                        </ul>
+                    </div>
+
+                    <div class="sub-card" style="background: #f8fafc; border-color: #cbd5e1; text-align: left; align-items: flex-start;">
+                        <h4 style="color: #f59e0b;">🏗️ De Tipo Lógico</h4>
+                        <p style="font-size: 1rem; margin-top: 0.5rem;">Cambiar la estructura de la tabla de particiones.</p>
+                        <ul class="check-list" style="margin-top: 1rem; font-size: 1.1rem;">
+                            <li><strong>Primaria ↔ Lógica:</strong> Útil cuando agotas el límite de 4 primarias en el MBR.</li>
+                            <li>Se realiza con las opciones «Convert to logical» o «Convert to primary».</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Esquema Visual Conversión -->
+                <div class="sub-card" style="margin-top: 2rem; border-top: 5px solid #f59e0b; text-align: left; width: 100%;">
+                    <h5 style="color: #f59e0b; margin-bottom: 1.5rem;">🖼️ Esquema: Conversión Lógica a Primaria</h5>
+                    <div style="display: flex; flex-direction: column; gap: 15px;">
+                        <!-- Antes -->
+                        <div>
+                            <p style="font-size: 1.05rem; font-weight: bold; color: #64748b; margin-bottom: 5px;">ANTES: 3 Primarias + 1 Extendida (con 1 Lógica)</p>
+                            <div style="display: flex; height: 40px; border: 1px solid #cbd5e0; border-radius: 4px; overflow: hidden;">
+                                <div style="width: 25%; background: #3498db; border-right: 1px solid white; color: white; line-height: 40px; text-align: center; font-size: 1rem;">Primaria 1</div>
+                                <div style="width: 25%; background: #3498db; border-right: 1px solid white; color: white; line-height: 40px; text-align: center; font-size: 1rem;">Primaria 2</div>
+                                <div style="width: 25%; background: #3498db; border-right: 1px solid white; color: white; line-height: 40px; text-align: center; font-size: 1rem;">Primaria 3</div>
+                                <div style="width: 25%; display: flex; flex-direction: column; background: #ecc94b; padding: 2px;">
+                                    <div style="font-size: 0.5rem; text-align: center; color: #744210; font-weight: bold;">Extendida</div>
+                                    <div style="flex: 1; background: #ea580c; color: white; line-height: 24px; text-align: center; font-size: 1rem;">Lógica A</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div style="text-align: center; color: #f59e0b; font-size: 1.2rem; font-weight: bold;">
+                            ↓ <em>Convirtiendo... (Se destruye el contenedor Extendido)</em> ↓
+                        </div>
+                        
+                        <!-- Después -->
+                        <div>
+                            <p style="font-size: 1.05rem; font-weight: bold; color: #64748b; margin-bottom: 5px;">DESPUÉS: 4 Primarias (Límite máximo MBR alcanzado)</p>
+                            <div style="display: flex; height: 40px; border: 1px solid #cbd5e0; border-radius: 4px; overflow: hidden;">
+                                <div style="width: 25%; background: #3498db; border-right: 1px solid white; color: white; line-height: 40px; text-align: center; font-size: 1rem;">Primaria 1</div>
+                                <div style="width: 25%; background: #3498db; border-right: 1px solid white; color: white; line-height: 40px; text-align: center; font-size: 1rem;">Primaria 2</div>
+                                <div style="width: 25%; background: #3498db; border-right: 1px solid white; color: white; line-height: 40px; text-align: center; font-size: 1rem;">Primaria 3</div>
+                                <div style="width: 25%; background: #3498db; color: white; line-height: 40px; text-align: center; font-size: 1rem; box-shadow: inset 0 0 10px rgba(0,0,0,0.3);">Prim. 4 (Ex Lógica)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 2.4.8 Formateo -->
+            <section class="info-block">
+                <h3>2.4.8. Formateo de particiones</h3>
+                <p>El formateo prepara una partición o disco para su uso. Puede realizarse a alto o a bajo nivel.</p>
+
+                <div class="sub-grid" style="margin-top: 1.5rem;">
+                    <!-- Alto Nivel -->
+                    <div class="sub-card" style="background: #f0f9ff; border-color: #bae6fd; text-align: left; align-items: flex-start;">
+                        <h4 style="color: #0284c7;">📁 Formateo a Alto Nivel (Lógico)</h4>
+                        <p style="font-size: 1.05rem; margin-top: 0.5rem;">Borra la tabla de acceso a los archivos (el índice), pero <strong>no los datos reales</strong>.</p>
+                        <ul class="check-list" style="margin-top: 1rem; font-size: 1rem;">
+                            <li>Asigna el <strong>sistema de archivos</strong> a la partición.</li>
+                            <li>Incluye comprobación de errores físicos o magnéticos.</li>
+                            <li>Los datos antiguos siguen ahí y <strong>pueden recuperarse</strong> con software (ej. Recuva, GetDataBack, Pandora Recovery).</li>
+                            <li>Se ejecuta desde el propio S.O., disco de arranque o app de gestión de discos.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Bajo Nivel -->
+                    <div class="sub-card" style="background: #fef2f2; border-color: #fecaca; text-align: left; align-items: flex-start;">
+                        <h4 style="color: #dc2626;">🧲 Formateo a Bajo Nivel (Físico)</h4>
+                        <p style="font-size: 1.05rem; margin-top: 0.5rem;">Elimina particiones, datos y tablas. Devuelve el disco a sus <strong>valores de fábrica</strong>.</p>
+                        <ul class="check-list" style="margin-top: 1rem; font-size: 1rem;">
+                            <li>Coloca marcas en la superficie magnética dividiéndolo de nuevo en pistas y sectores.</li>
+                            <li>Aporta <strong>mayor seguridad</strong> ya que los datos son extremadamente difíciles de recuperar.</li>
+                            <li>Proceso <strong>muy lento</strong>. Su interrupción puede inutilizar el disco.</li>
+                            <li>Herramientas: HDD Low Level Format (Gratis), KillDisk (Pago).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Esquema visual: Alto vs Bajo nivel -->
+                <div class="sub-card" style="margin-top: 2rem; border-top: 5px solid #8b5cf6; text-align: left; width: 100%;">
+                    <h5 style="color: #8b5cf6; margin-bottom: 1.5rem;">🖼️ Esquema: Diferencia entre Formateo de Alto y Bajo Nivel</h5>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <!-- Disco con datos -->
+                        <div>
+                            <p style="font-size: 1.05rem; font-weight: bold; color: #64748b; margin-bottom: 5px;">ESTADO ORIGINAL DEL DISCO</p>
+                            <div style="display: flex; height: 35px; border: 1px solid #cbd5e0; border-radius: 4px; overflow: hidden; position: relative;">
+                                <div style="width: 15%; background: #475569; color: white; line-height: 35px; text-align: center; font-size: 1rem; border-right: 2px solid white;">Índice</div>
+                                <div style="width: 85%; background: #94a3b8; display: flex; overflow: hidden;">
+                                    <div style="flex: 1; border-right: 1px dashed white; display: flex; justify-content: center; align-items: center; color: white; font-size: 0.6rem;">Dato 1</div>
+                                    <div style="flex: 1; border-right: 1px dashed white; display: flex; justify-content: center; align-items: center; color: white; font-size: 0.6rem;">Dato 2</div>
+                                    <div style="flex: 1; border-right: 1px dashed white; display: flex; justify-content: center; align-items: center; color: white; font-size: 0.6rem;">Dato 3</div>
+                                    <div style="flex: 1; border-right: 1px dashed white; display: flex; justify-content: center; align-items: center; color: white; font-size: 0.6rem;">Dato 4</div>
+                                    <div style="flex: 1; display: flex; justify-content: center; align-items: center; color: white; font-size: 0.6rem;">Dato 5</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Formateo Alto Nivel -->
+                        <div>
+                            <p style="font-size: 1.05rem; font-weight: bold; color: #0284c7; margin-bottom: 5px;">TRAS FORMATEO DE ALTO NIVEL (LÓGICO)</p>
+                            <div style="display: flex; height: 35px; border: 1px solid #bae6fd; border-radius: 4px; overflow: hidden; position: relative;">
+                                <div style="width: 15%; background: #0ea5e9; color: white; line-height: 35px; text-align: center; font-size: 1rem; border-right: 2px solid white;">Índice NUEVO</div>
+                                <div style="width: 85%; background: #e0f2fe; display: flex; overflow: hidden; opacity: 0.6;">
+                                    <!-- Los datos siguen ahí, pero el S.O. los ve como espacio libre -->
+                                    <div style="flex: 1; border-right: 1px dashed #7dd3fc; display: flex; justify-content: center; align-items: center; color: #94a3b8; font-size: 0.6rem; text-decoration: line-through;">Dato 1</div>
+                                    <div style="flex: 1; border-right: 1px dashed #7dd3fc; display: flex; justify-content: center; align-items: center; color: #94a3b8; font-size: 0.6rem; text-decoration: line-through;">Dato 2</div>
+                                    <div style="flex: 1; border-right: 1px dashed #7dd3fc; display: flex; justify-content: center; align-items: center; color: #94a3b8; font-size: 0.6rem; text-decoration: line-through;">Dato 3</div>
+                                    <div style="flex: 1; border-right: 1px dashed #7dd3fc; display: flex; justify-content: center; align-items: center; color: #94a3b8; font-size: 0.6rem; text-decoration: line-through;">Dato 4</div>
+                                    <div style="flex: 1; display: flex; justify-content: center; align-items: center; color: #94a3b8; font-size: 0.6rem; text-decoration: line-through;">Dato 5</div>
+                                </div>
+                                <div style="position: absolute; right: 10px; top: 0; bottom: 0; display: flex; align-items: center; color: #0284c7; font-size: 1.05rem; font-weight: bold;">(Datos recuperables)</div>
+                            </div>
+                        </div>
+
+                        <!-- Formateo Bajo Nivel -->
+                        <div>
+                            <p style="font-size: 1.05rem; font-weight: bold; color: #dc2626; margin-bottom: 5px;">TRAS FORMATEO DE BAJO NIVEL (FÍSICO)</p>
+                            <div style="display: flex; height: 35px; border: 1px solid #fecaca; border-radius: 4px; overflow: hidden; position: relative;">
+                                <div style="width: 15%; background: #f87171; color: white; line-height: 35px; text-align: center; font-size: 1rem; border-right: 2px solid white;">Vacío</div>
+                                <div style="width: 85%; background: #fef2f2; display: flex; overflow: hidden;">
+                                    <!-- Las celdas están limpias -->
+                                    <div style="flex: 1; border-right: 1px solid #fca5a5; background: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(248,113,113,0.1) 5px, rgba(248,113,113,0.1) 10px);"></div>
+                                    <div style="flex: 1; border-right: 1px solid #fca5a5; background: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(248,113,113,0.1) 5px, rgba(248,113,113,0.1) 10px);"></div>
+                                    <div style="flex: 1; border-right: 1px solid #fca5a5; background: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(248,113,113,0.1) 5px, rgba(248,113,113,0.1) 10px);"></div>
+                                    <div style="flex: 1; border-right: 1px solid #fca5a5; background: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(248,113,113,0.1) 5px, rgba(248,113,113,0.1) 10px);"></div>
+                                    <div style="flex: 1; background: repeating-linear-gradient(45deg, transparent, transparent 5px, rgba(248,113,113,0.1) 5px, rgba(248,113,113,0.1) 10px);"></div>
+                                </div>
+                                <div style="position: absolute; right: 10px; top: 0; bottom: 0; display: flex; align-items: center; color: #dc2626; font-size: 1.05rem; font-weight: bold;">(Sectores reescritos)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- SECTION 3: GESTIÓN DE IMÁGENES -->
+    <div class="content-view" id="disk-images-view">
+        <button class="close-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Volver al Inicio
+        </button>
+
+        <div class="content-container">
+            <div class="content-header">
+                <h2>3. Gestión de imágenes de disco</h2>
+                <p>Copias sector por sector para copias de seguridad o despliegues rápidos.</p>
+            </div>
+
+            <section class="info-block">
+                <p>La gestión de imágenes de disco o imágenes de respaldo consiste en hacer una copia, sector por sector, de una unidad o partición de un soporte de almacenamiento (disco duro, CD, DVD, pendrive, etc.). Se trata de un archivo que contiene no solo todos los archivos, sino también la <strong>estructura e información del disco</strong>.</p>
+                
+                <h4 style="margin-top: 2rem; margin-bottom: 1.5rem; color: #2c3e50;">🔄 Procedimientos y Finalidades</h4>
+                <div class="table-container">
+                    <table class="comparative-table table-2-col">
+                        <thead>
+                            <tr>
+                                <th>PROCEDIMIENTO</th>
+                                <th>FINALIDAD PRINCIPAL</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <strong style="color: #3498db;">Imaging</strong><br>
+                                    La copia se crea para ser utilizada junto con un software que la convierte en funcional (no funciona directamente).
+                                </td>
+                                <td>
+                                    <strong>Copia de seguridad</strong><br>
+                                    Se dispone de ella para restaurarla si el disco original sufriera algún problema.
+                                </td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <strong style="color: #e67e22;">Cloning (Clonación)</strong><br>
+                                    La copia se crea para aplicar una sustitución directa. Funciona directamente sin software intermedio.
+                                </td>
+                                <td>
+                                    <strong>Clonación para despliegues</strong><br>
+                                    Permite replicar el estado de un equipo a otros de forma directa (ideal para aulas o empresas con muchos equipos).
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Esquema Imaging vs Cloning -->
+                <div class="sub-card" style="margin-top: 2rem; border-top: 5px solid #2ecc71; text-align: left; width: 100%;">
+                    <h5 style="color: #27ae60; margin-bottom: 1.5rem;">🖼️ Esquema: Imaging vs Cloning</h5>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem;">
+                        <div style="background: #f0f9ff; padding: 1.5rem; border-radius: 8px; border: 1px solid #bae6fd;">
+                            <h6 style="color: #0284c7; font-weight: bold; margin-bottom: 10px; text-align: center;">IMAGING</h6>
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 5px;">
+                                <div style="width: 40px; height: 40px; background: #3498db; border-radius: 4px; display: flex; justify-content: center; align-items: center; color: white; font-size: 1rem; text-align: center;">Disco<br>Original</div>
+                                <span style="font-size: 1.5rem;">→</span>
+                                <div style="width: 50px; height: 60px; border: 2px dashed #3498db; border-radius: 4px; display: flex; justify-content: center; align-items: center; color: #3498db; font-size: 1rem; font-weight: bold;">Archivo<br>.IMG</div>
+                                <span style="font-size: 1.5rem;">→</span>
+                                <div style="width: 40px; height: 40px; background: #94a3b8; border-radius: 4px; display: flex; justify-content: center; align-items: center; color: white; font-size: 0.6rem; text-align: center;">Disco<br>Roto</div>
+                            </div>
+                            <p style="font-size: 1.05rem; text-align: center; margin-top: 10px; color: #475569;">Requiere de un programa para restaurar el archivo en el disco averiado.</p>
+                        </div>
+                        <div style="background: #fff7ed; padding: 1.5rem; border-radius: 8px; border: 1px solid #fed7aa;">
+                            <h6 style="color: #c2410c; font-weight: bold; margin-bottom: 10px; text-align: center;">CLONING</h6>
+                            <div style="display: flex; align-items: center; justify-content: space-between; gap: 5px;">
+                                <div style="width: 40px; height: 40px; background: #e67e22; border-radius: 4px; display: flex; justify-content: center; align-items: center; color: white; font-size: 1rem; text-align: center;">Disco<br>Maestro</div>
+                                <span style="font-size: 1.5rem;">→</span>
+                                <div style="display: flex; flex-direction: column; gap: 5px;">
+                                    <div style="width: 40px; height: 40px; background: #fca5a5; border-radius: 4px; display: flex; justify-content: center; align-items: center; color: white; font-size: 1rem;">PC 1</div>
+                                    <div style="width: 40px; height: 40px; background: #fca5a5; border-radius: 4px; display: flex; justify-content: center; align-items: center; color: white; font-size: 1rem;">PC 2</div>
+                                </div>
+                            </div>
+                            <p style="font-size: 1.05rem; text-align: center; margin-top: 10px; color: #475569;">Copia directa sector a sector. Los discos clonados arrancan por sí solos.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3.1 Software -->
+            <section class="info-block">
+                <h3>3.1. Software para la gestión de imágenes</h3>
+                <p>Existen diferentes programas en función del soporte que se quiera replicar:</p>
+
+                <div class="sub-grid" style="margin-top: 1.5rem;">
+                    <!-- Discos Ópticos -->
+                    <div class="sub-card" style="background: #fdf4ff; border-color: #f5d0fe; text-align: left; align-items: flex-start;">
+                        <h4 style="color: #c026d3;">💿 Imágenes de discos ópticos (CD/DVD)</h4>
+                        <ul class="check-list" style="margin-top: 1rem; font-size: 1rem;">
+                            <li><strong>Formato estándar:</strong> <strong>ISO</strong> (aunque cada app suele tener el suyo propio).</li>
+                            <li><strong>Gratuitos:</strong> ImgBurn, CDBurnerXP, ISODisk...</li>
+                            <li><strong>De pago:</strong> CloneDVD, PowerISO, Nero, Alcohol 120%...</li>
+                        </ul>
+                    </div>
+
+                    <!-- Discos Duros -->
+                    <div class="sub-card" style="background: #f0fdfa; border-color: #ccfbf1; text-align: left; align-items: flex-start;">
+                        <h4 style="color: #0d9488;">💽 Imágenes de discos duros</h4>
+                        <ul class="check-list" style="margin-top: 1rem; font-size: 1rem;">
+                            <li>Aplicaciones dedicadas que suelen gestionar también las copias de seguridad de los discos.</li>
+                            <li><strong>Gratuitos:</strong> ODIN, Clonezilla.</li>
+                            <li><strong>De pago:</strong> Acronis True Image, Redo Backup & Recovery, Paragon Hard Disk Manager.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Extraíbles -->
+                    <div class="sub-card" style="background: #f8fafc; border-color: #cbd5e1; text-align: left; align-items: flex-start;">
+                        <h4 style="color: #475569;">💾 Almacenamiento extraíble</h4>
+                        <p style="font-size: 1rem; margin-top: 0.5rem;">Tarjetas de memoria y discos USB (Pendrives). Pueden ser tratados como discos normales o discos ópticos según su finalidad.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Vocabulario -->
+            <section class="info-block">
+                <div class="cc-violation" style="background: #fffbeb; border-left-color: #fbbf24;">
+                    <h4 style="color: #b45309; margin-bottom: 1rem;">📚 Vocabulary</h4>
+                    <ul style="padding-left: 1.5rem; font-size: 1.05rem; color: #78350f;">
+                        <li style="margin-bottom: 0.5rem;"><strong>Clonación:</strong> Cloning.</li>
+                        <li style="margin-bottom: 0.5rem;"><strong>Despliegue:</strong> Deployment. Se llama despliegue al procedimiento de instalar la imagen original en otro equipo.</li>
+                        <li><strong>ISO 9660:</strong> La imagen ISO se llama así por basarse en el estándar ISO 9660. Aunque habitualmente nos referimos a ella como una imagen de un CD o DVD, en realidad puede serlo de cualquier soporte externo.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 3.2 Operaciones (Clonezilla) -->
+            <section class="info-block">
+                <h3>3.2. Operaciones con imágenes de disco (Clonezilla)</h3>
+                <div style="display: flex; align-items: center; gap: 1.5rem; margin-top: 1rem; background: #f8fafc; padding: 1.5rem; border-radius: 8px; border-left: 5px solid #3498db;">
+                    <img src="assets/Clonezilla.png" alt="Logo de Clonezilla" style="width: 120px; object-fit: contain;">
+                    <p style="margin: 0; font-size: 1.1rem;">Para ver las operaciones básicas que se pueden realizar con imágenes de disco utilizaremos la herramienta gratuita <strong>Clonezilla</strong>.</p>
+                </div>
+
+                <div class="sub-grid" style="margin-top: 1.5rem;">
+                    <!-- 3.2.1 Creación -->
+                    <div class="sub-card" style="border-top: 5px solid #3498db; text-align: left; align-items: flex-start; grid-column: 1 / -1;">
+                        <h4 style="color: #3498db;">📥 3.2.1. Creación de una imagen de disco</h4>
+                        <div class="alert alert-warning" style="margin-top: 1rem; font-size: 1rem; padding: 0.8rem; width: 100%;">
+                            <strong>Importante:</strong> El archivo generado de la imagen debe almacenarse en un <strong>soporte distinto</strong> al que se le va a realizar la imagen.
+                        </div>
+                        <p style="font-size: 1.05rem; margin-top: 1rem; font-weight: bold;">Procedimiento con Clonezilla:</p>
+                        <ol class="check-list" style="margin-top: 0.5rem; font-size: 1rem; padding-left: 1rem;">
+                            <li>Introducir el soporte con Clonezilla y arrancar el equipo desde él.</li>
+                            <li>Elegir el modo de ejecución (la primera opción suele ser la más recomendable).</li>
+                            <li>Elegir el idioma y la configuración del teclado.</li>
+                            <li>Elegir la opción <strong>«device-image»</strong> (trabajar con discos o particiones utilizando imágenes).</li>
+                            <li>Elegir el lugar donde se va a guardar la imagen: local (otro disco o USB) o red (servidor SSH, SAMBA o NFS).</li>
+                            <li>Elegir el modo de configuración: <strong>«Beginner»</strong> (principiante es el más sencillo).</li>
+                            <li>Elegir la acción: <strong>«savedisk»</strong> (guardar disco entero) o <strong>«saveparts»</strong> (guardar particiones locales).</li>
+                            <li>Introducir el nombre de la imagen y elegir el disco (u origen) a copiar.</li>
+                            <li>Seguir los pasos de confirmación hasta que comience el proceso.</li>
+                        </ol>
+                    </div>
+
+                    <!-- 3.2.2 Restauración -->
+                    <div class="sub-card" style="border-top: 5px solid #2ecc71; text-align: left; align-items: flex-start; grid-column: 1 / -1;">
+                        <h4 style="color: #2ecc71;">📤 3.2.2. Restauración de una imagen de disco</h4>
+                        <p style="font-size: 1.05rem; margin-top: 0.5rem;">El proceso es el inverso al de creación.</p>
+                        <ol class="check-list" style="margin-top: 1rem; font-size: 1rem; padding-left: 1rem;">
+                            <li><strong>Repetir los pasos 1 al 6</strong> del procedimiento de creación.</li>
+                            <li>Elegir la acción: <strong>«restoredisk»</strong> (restaurar a un disco local) o <strong>«restoreparts»</strong> (restaurar a particiones locales).</li>
+                            <li>Elegir el archivo de imagen a restaurar y el disco/partición de destino.</li>
+                            <li>Seguir los pasos de confirmación hasta que comience el proceso.</li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 3.3 Clonación -->
+            <section class="info-block">
+                <h3>3.3. Clonación de discos</h3>
+                <p>Consiste en realizar una <strong>copia exacta de un disco</strong> (con sus particiones, sistemas de archivos, datos, etc.) en otro disco, siendo el destino idéntico al primero.</p>
+                <div class="alert alert-info" style="margin-top: 1rem; font-size: 1rem; padding: 0.8rem; width: 100%;">
+                    Es una sustitución directa: el disco clonado es <strong>funcional desde el primer momento</strong>.
+                </div>
+
+                <div class="sub-card" style="margin-top: 1.5rem; border-top: 5px solid #e67e22; text-align: left; align-items: flex-start;">
+                    <h4 style="color: #e67e22;">👯 Procedimiento de clonación con Clonezilla</h4>
+                    <ol class="check-list" style="margin-top: 1rem; font-size: 1rem; padding-left: 1rem;">
+                        <li><strong>Repetir los pasos 1 al 3</strong> del procedimiento general (arrancar, ejecutar, idioma/teclado).</li>
+                        <li>Elegir la opción <strong>«device-device»</strong> (trabajar directamente de disco a disco o partición a partición).</li>
+                        <li>Elegir el modo de configuración: <strong>«Beginner»</strong>.</li>
+                        <li>Elegir la acción: <strong>«disk_to_local_disk»</strong> (clonar disco a disco local) o <strong>«part_to_local_part»</strong> (clonar partición a partición local).</li>
+                        <li>Elegir el disco o partición de <strong>origen</strong>.</li>
+                        <li>Elegir el disco o partición de <strong>destino</strong>.</li>
+                        <li>Seguir los pasos de confirmación hasta que comience el proceso.</li>
+                    </ol>
+                </div>
+
+            </section>
+        </div>
+    </div>
+
+    <!-- SECTION 4: COPIAS DE SEGURIDAD -->
+    <div class="content-view" id="backup-view">
+        <button class="close-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Volver al Inicio
+        </button>
+
+        <div class="content-container">
+            <div class="content-header">
+                <h2>4. Gestión de la copia de seguridad</h2>
+                <p>Respaldo de información para proteger el sistema ante desastres.</p>
+            </div>
+
+            <section class="info-block">
+                <p>La copia de seguridad, obtenida mediante el proceso de imaging, se realiza para respaldar la información y proteger el sistema ante desastres, como pueden ser una avería, un virus, un fallo en el suministro eléctrico, etc.</p>
+                
+                <div class="sub-card" style="margin-top: 1.5rem; border-top: 5px solid #8b5cf6; text-align: left; align-items: flex-start; width: 100%;">
+                    <h4 style="color: #8b5cf6; margin-bottom: 0.5rem;">📅 Planificación de copias</h4>
+                    <p style="font-size: 1.05rem; margin-bottom: 1rem;">A la hora de crear la copia de seguridad es recomendable hacer una planificación teniendo en cuenta los siguientes factores:</p>
+                    <ul class="check-list" style="font-size: 1rem;">
+                        <li>Tipo de información que necesita respaldarse.</li>
+                        <li>Frecuencia con la que debería hacerse la copia de seguridad.</li>
+                        <li>Espacio disponible para las copias y el volumen de crecimiento esperado para cada una.</li>
+                        <li>Tiempo medio empleado en crear la copia de seguridad.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- 4.1 Tipos -->
+            <section class="info-block">
+                <h3>4.1. Tipos de copias de seguridad</h3>
+                
+                <div class="sub-grid" style="margin-top: 1.5rem;">
+                    <!-- Completa -->
+                    <div class="sub-card" style="background: #f0f9ff; border-color: #bae6fd; text-align: left; align-items: flex-start; grid-column: 1 / -1;">
+                        <h4 style="color: #0284c7;">1️⃣ Copia de seguridad completa o total (Base)</h4>
+                        <p style="font-size: 1.05rem; margin-top: 0.5rem;">Es el modelo más común y consiste en la copia simple de todos los datos que se necesiten guardar. Constituye lo que se llama la <strong>copia base</strong>, que es utilizada por otros tipos de copia.</p>
+                        <div style="display: flex; gap: 1rem; margin-top: 1rem;">
+                            <div style="flex: 1; background: white; padding: 1rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+                                <h5 style="color: #64748b; font-size: 1.1rem; text-transform: uppercase;">✅ Ventaja</h5>
+                                <p style="font-size: 1rem; margin-top: 0.3rem;">Su tiempo de <strong>recuperación es breve</strong>, ya que la técnica de almacenamiento utilizada es muy simple.</p>
+                            </div>
+                            <div style="flex: 1; background: white; padding: 1rem; border-radius: 8px; border: 1px solid #e2e8f0;">
+                                <h5 style="color: #64748b; font-size: 1.1rem; text-transform: uppercase;">⚠️ Desventaja</h5>
+                                <p style="font-size: 1rem; margin-top: 0.3rem;">Ocupa <strong>mucho espacio</strong> por tener información redundante. Recomendable si el volumen es &lt; 100 MB.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Incremental -->
+                    <div class="sub-card" style="background: #fdf4ff; border-color: #f5d0fe; text-align: left; align-items: flex-start; grid-column: 1 / -1;">
+                        <h4 style="color: #c026d3;">2️⃣ Copia Incremental</h4>
+                        <p style="font-size: 1rem; margin-top: 0.5rem;">Parte de la copia base. Genera un archivo solo con los <strong>datos modificados desde la copia anterior</strong> (ya sea base u otra incremental).</p>
+                        <ul class="check-list" style="margin-top: 1rem; font-size: 1.1rem;">
+                            <li><strong>Creación:</strong> Más rápida y archivo más pequeño.</li>
+                            <li><strong>Restauración:</strong> <strong>Muy lenta</strong>. Requiere la copia base + todas las incrementales previas. Si se pierde un salto, no se puede restaurar.</li>
+                        </ul>
+                    </div>
+
+                    <!-- Diferencial -->
+                    <div class="sub-card" style="background: #fef2f2; border-color: #fecaca; text-align: left; align-items: flex-start; grid-column: 1 / -1;">
+                        <h4 style="color: #dc2626;">3️⃣ Copia Diferencial</h4>
+                        <p style="font-size: 1rem; margin-top: 0.5rem;">Parte de la copia base. Crea un archivo con todos los datos modificados <strong>desde la copia base original</strong>.</p>
+                        <ul class="check-list" style="margin-top: 1rem; font-size: 1.1rem;">
+                            <li><strong>Creación:</strong> Más lenta que la incremental (acumula más datos).</li>
+                            <li><strong>Restauración:</strong> <strong>Rápida</strong> (solo necesitas la base + la última diferencial). No hay saltos intermedios que puedan perderse.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Esquema Visual Comparativo -->
+                <div class="sub-card" style="margin-top: 2rem; border-top: 5px solid #0f172a; text-align: left; width: 100%;">
+                    <h5 style="color: #0f172a; margin-bottom: 1.5rem;">🖼️ Esquema: Evolución de las Copias de Seguridad</h5>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 20px;">
+                        <!-- Completa -->
+                        <div>
+                            <p style="font-size: 1.05rem; font-weight: bold; color: #0284c7; margin-bottom: 5px;">COMPLETA (Domingo)</p>
+                            <div style="display: flex; height: 30px; gap: 5px;">
+                                <div style="background: #0ea5e9; color: white; width: 100px; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; border-radius: 4px;">BASE (Día 1)</div>
+                            </div>
+                        </div>
+
+                        <!-- Incremental -->
+                        <div>
+                            <p style="font-size: 1.05rem; font-weight: bold; color: #c026d3; margin-bottom: 5px;">INCREMENTAL (Se guarda lo cambiado desde AYER)</p>
+                            <div style="display: flex; height: 30px; gap: 5px;">
+                                <div style="background: #0ea5e9; opacity: 0.5; color: white; width: 100px; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; border-radius: 4px;">BASE (Dom)</div>
+                                <span style="line-height: 30px;">+</span>
+                                <div style="background: #d946ef; color: white; width: 30px; display: flex; align-items: center; justify-content: center; font-size: 1rem; border-radius: 4px;">Lun</div>
+                                <span style="line-height: 30px;">+</span>
+                                <div style="background: #d946ef; color: white; width: 30px; display: flex; align-items: center; justify-content: center; font-size: 1rem; border-radius: 4px;">Mar</div>
+                                <span style="line-height: 30px;">+</span>
+                                <div style="background: #d946ef; color: white; width: 30px; display: flex; align-items: center; justify-content: center; font-size: 1rem; border-radius: 4px;">Mié</div>
+                                <span style="font-size: 1.05rem; color: #64748b; line-height: 30px; margin-left: 10px;">(Restaurar Mié = BASE + Todos los previos)</span>
+                            </div>
+                        </div>
+
+                        <!-- Diferencial -->
+                        <div>
+                            <p style="font-size: 1.05rem; font-weight: bold; color: #dc2626; margin-bottom: 5px;">DIFERENCIAL (Se guarda lo cambiado desde el DOMINGO)</p>
+                            <div style="display: flex; height: 30px; gap: 5px;">
+                                <div style="background: #0ea5e9; opacity: 0.5; color: white; width: 100px; display: flex; align-items: center; justify-content: center; font-size: 1.05rem; border-radius: 4px;">BASE (Dom)</div>
+                                <span style="line-height: 30px;">+</span>
+                                <div style="background: #ef4444; color: white; padding: 0 10px; height: 30px; display: flex; align-items: center; justify-content: center; font-size: 1rem; border-radius: 4px;">Dif. Miércoles (Lun+Mar+Mié)</div>
+                                <span style="font-size: 1.05rem; color: #64748b; line-height: 30px; margin-left: 10px;">(Restaurar Mié = BASE + Solo Dif. Miércoles)</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 4.2 Operaciones -->
+            <section class="info-block">
+                <h3>4.2. Operaciones con la copia de seguridad</h3>
+                
+                <div class="sub-grid" style="margin-top: 1.5rem;">
+                    <!-- 4.2.1 Creación -->
+                    <div class="sub-card" style="border-top: 5px solid #10b981; text-align: left; align-items: flex-start; grid-column: 1 / -1;">
+                        <h4 style="color: #10b981;">📥 4.2.1. Creación de una copia de seguridad</h4>
+                        <div class="alert alert-info" style="margin-top: 1rem; font-size: 1rem; padding: 0.8rem; width: 100%;">
+                            La copia de seguridad <strong>no incluye aplicaciones ni el sistema operativo</strong>, y no es obligatorio incluir todos los datos en la misma copia (se pueden hacer varias separadas).
+                        </div>
+                        <ul class="check-list" style="margin-top: 1rem; font-size: 1rem;">
+                            <li><strong>Destino:</strong> Puede ser local o remoto. Guardarla en el propio equipo no es recomendable por seguridad (mejor un servidor de datos, unidad backup externa, pendrive, etc.).</li>
+                            <li><strong>Nomenclatura:</strong> Es vital fijar normas para nombrar los archivos. Se recomienda incluir: <em>Equipo origen + Tipo de contenido + Fecha</em>.</li>
+                        </ul>
+                    </div>
+
+                    <!-- 4.2.2 Modificación -->
+                    <div class="sub-card" style="background: #f8fafc; border-color: #cbd5e1; text-align: left; align-items: flex-start; grid-column: 1 / -1;">
+                        <h4 style="color: #475569;">✏️ 4.2.2. Modificación de una copia</h4>
+                        <p style="font-size: 1rem; margin-top: 0.5rem;">Añadir o eliminar información (como hacen las copias incrementales/diferenciales sobre la base).</p>
+                        <p style="font-size: 1rem; margin-top: 0.5rem;">Esta es la característica que le da verdadera funcionalidad: permite almacenar diferentes versiones en el tiempo ahorrando muchísimo espacio frente a hacer copias completas continuamente.</p>
+                    </div>
+
+                    <!-- 4.2.3 Automatización -->
+                    <div class="sub-card" style="background: #f8fafc; border-color: #cbd5e1; text-align: left; align-items: flex-start; grid-column: 1 / -1;">
+                        <h4 style="color: #475569;">⚙️ 4.2.3. Automatización del proceso</h4>
+                        <p style="font-size: 1rem; margin-top: 0.5rem;">En la mayoría de casos, la creación es automatizada, decidiendo de antemano el cuándo, cómo, dónde y qué.</p>
+                        <p style="font-size: 1rem; margin-top: 0.5rem;"><strong>Programación:</strong> Depende de las necesidades del sistema (diaria, semanal, o incluso varias a la misma hora si fuera crítico).</p>
+                    </div>
+                </div>
+
+                <!-- Cloud Computing -->
+                <div class="sub-card" style="margin-top: 2rem; border-left: 5px solid #0ea5e9; background: #f0f9ff; text-align: left; width: 100%;">
+                    <div style="display: flex; align-items: center; gap: 1rem;">
+                        <div style="font-size: 2rem;">☁️</div>
+                        <div>
+                            <h5 style="color: #0284c7; margin-bottom: 0.3rem;">Cloud Computing (La Nube)</h5>
+                            <p style="font-size: 1.05rem; margin: 0;">Cada vez es más común la creación y el almacenamiento de las copias de seguridad en la nube (cloud computing), sobre todo en grandes empresas, ya que son <strong>más accesibles y más seguras</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- SECTION 5: SISTEMAS RAID -->
+    <div class="content-view" id="raid-view">
+        <button class="close-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Volver al Inicio
+        </button>
+
+        <div class="content-container">
+            <div class="content-header">
+                <h2>5. Sistemas RAID</h2>
+                <p>Almacenamiento combinado para mayor seguridad y rendimiento.</p>
+            </div>
+
+            <section class="info-block">
+                <p>El término <strong>RAID</strong> (<em>Redundant Array of Independent Disks</em>) se refiere a un sistema de almacenamiento de datos que utiliza múltiples unidades (discos duros o SSD), entre las cuales se distribuyen o replican los datos.</p>
+                <div class="alert alert-info" style="margin-top: 1.5rem; font-size: 1rem; padding: 0.8rem;">
+                    Dependiendo de la configuración (denominada <strong>nivel de RAID</strong>), se prioriza la integridad de los datos, la tolerancia a fallos, el rendimiento o la capacidad.
+                </div>
+            </section>
+
+            <!-- 5.1 Niveles de RAID -->
+            <section class="info-block">
+                <h3>5.1. Niveles de RAID más comunes</h3>
+                
+                <div class="sub-grid" style="margin-top: 1.5rem;">
+                    <!-- RAID 0 -->
+                    <div class="sub-card" style="border-top: 5px solid #ef4444; text-align: left; align-items: flex-start; grid-column: 1 / -1;">
+                        <h4 style="color: #ef4444;">🚀 RAID 0 (Conjunto dividido / Striping)</h4>
+                        <p style="font-size: 1rem; margin-top: 0.5rem;">Distribuye los datos equitativamente entre dos o más discos.</p>
+                        <ul class="check-list" style="margin-top: 1rem; font-size: 0.95rem;">
+                            <li><strong>Rendimiento:</strong> Ofrece la mayor velocidad de lectura y escritura.</li>
+                            <li><strong>Seguridad:</strong> <strong>No tiene redundancia</strong>. Si un disco falla, se pierden todos los datos del conjunto.</li>
+                        </ul>
+                        <div style="margin-top: 1.5rem; background: #fff1f2; padding: 1rem; border-radius: 8px; border: 1px dashed #fca5a5; width: 100%;">
+                            <h5 style="text-align: center; color: #ef4444; font-size: 0.85rem; margin-bottom: 0.5rem;">Esquema Visual RAID 0 (Datos divididos)</h5>
+                            <div style="display: flex; justify-content: center; gap: 2rem;">
+                                <!-- Disco 1 -->
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                                    <div style="font-weight: bold; font-size: 0.8rem; margin-bottom: 5px;">Disco 1</div>
+                                    <div style="width: 60px; border: 2px solid #ef4444; border-radius: 4px; background: white; overflow: hidden; display: flex; flex-direction: column;">
+                                        <div style="background: #fecaca; text-align: center; font-size: 0.8rem; padding: 5px; border-bottom: 1px solid #ef4444;">Bloque 1</div>
+                                        <div style="background: #fecaca; text-align: center; font-size: 0.8rem; padding: 5px; border-bottom: 1px solid #ef4444;">Bloque 3</div>
+                                        <div style="background: #fecaca; text-align: center; font-size: 0.8rem; padding: 5px;">Bloque 5</div>
+                                    </div>
+                                </div>
+                                <!-- Disco 2 -->
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                                    <div style="font-weight: bold; font-size: 0.8rem; margin-bottom: 5px;">Disco 2</div>
+                                    <div style="width: 60px; border: 2px solid #ef4444; border-radius: 4px; background: white; overflow: hidden; display: flex; flex-direction: column;">
+                                        <div style="background: #fecaca; text-align: center; font-size: 0.8rem; padding: 5px; border-bottom: 1px solid #ef4444;">Bloque 2</div>
+                                        <div style="background: #fecaca; text-align: center; font-size: 0.8rem; padding: 5px; border-bottom: 1px solid #ef4444;">Bloque 4</div>
+                                        <div style="background: #fecaca; text-align: center; font-size: 0.8rem; padding: 5px;">Bloque 6</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RAID 1 -->
+                    <div class="sub-card" style="border-top: 5px solid #3b82f6; text-align: left; align-items: flex-start; grid-column: 1 / -1;">
+                        <h4 style="color: #3b82f6;">🪞 RAID 1 (Espejo / Mirroring)</h4>
+                        <p style="font-size: 1rem; margin-top: 0.5rem;">Crea una copia exacta de los datos en dos o más discos simultáneamente.</p>
+                        <ul class="check-list" style="margin-top: 1rem; font-size: 0.95rem;">
+                            <li><strong>Seguridad:</strong> Es el nivel más básico para la tolerancia a fallos (si un disco falla, el sistema sigue funcionando con el otro).</li>
+                            <li><strong>Capacidad:</strong> Se pierde la mitad de la capacidad total adquirida (2 discos de 1TB = 1TB útil).</li>
+                        </ul>
+                        <div style="margin-top: 1.5rem; background: #eff6ff; padding: 1rem; border-radius: 8px; border: 1px dashed #93c5fd; width: 100%;">
+                            <h5 style="text-align: center; color: #3b82f6; font-size: 0.85rem; margin-bottom: 0.5rem;">Esquema Visual RAID 1 (Datos idénticos)</h5>
+                            <div style="display: flex; justify-content: center; gap: 2rem;">
+                                <!-- Disco 1 -->
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                                    <div style="font-weight: bold; font-size: 0.8rem; margin-bottom: 5px;">Disco 1</div>
+                                    <div style="width: 60px; border: 2px solid #3b82f6; border-radius: 4px; background: white; overflow: hidden; display: flex; flex-direction: column;">
+                                        <div style="background: #bfdbfe; text-align: center; font-size: 0.8rem; padding: 5px; border-bottom: 1px solid #3b82f6;">Bloque 1</div>
+                                        <div style="background: #bfdbfe; text-align: center; font-size: 0.8rem; padding: 5px; border-bottom: 1px solid #3b82f6;">Bloque 2</div>
+                                        <div style="background: #bfdbfe; text-align: center; font-size: 0.8rem; padding: 5px;">Bloque 3</div>
+                                    </div>
+                                </div>
+                                <!-- Disco 2 -->
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                                    <div style="font-weight: bold; font-size: 0.8rem; margin-bottom: 5px;">Disco 2</div>
+                                    <div style="width: 60px; border: 2px solid #3b82f6; border-radius: 4px; background: white; overflow: hidden; display: flex; flex-direction: column;">
+                                        <div style="background: #bfdbfe; text-align: center; font-size: 0.8rem; padding: 5px; border-bottom: 1px solid #3b82f6;">Bloque 1</div>
+                                        <div style="background: #bfdbfe; text-align: center; font-size: 0.8rem; padding: 5px; border-bottom: 1px solid #3b82f6;">Bloque 2</div>
+                                        <div style="background: #bfdbfe; text-align: center; font-size: 0.8rem; padding: 5px;">Bloque 3</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RAID 5 -->
+                    <div class="sub-card" style="border-top: 5px solid #8b5cf6; text-align: left; align-items: flex-start; grid-column: 1 / -1;">
+                        <h4 style="color: #8b5cf6;">🛡️ RAID 5 (Distribuido con paridad)</h4>
+                        <p style="font-size: 1rem; margin-top: 0.5rem;">Requiere al menos tres discos. Los datos se distribuyen entre ellos junto con información de paridad.</p>
+                        <ul class="check-list" style="margin-top: 1rem; font-size: 0.95rem;">
+                            <li><strong>Equilibrio:</strong> Es el balance ideal entre rendimiento, capacidad y seguridad.</li>
+                            <li><strong>Recuperación:</strong> Si un disco falla, los datos pueden reconstruirse al vuelo utilizando la paridad almacenada en los demás discos.</li>
+                        </ul>
+                        <div style="margin-top: 1.5rem; background: #faf5ff; padding: 1rem; border-radius: 8px; border: 1px dashed #d8b4fe; width: 100%;">
+                            <h5 style="text-align: center; color: #8b5cf6; font-size: 0.85rem; margin-bottom: 0.5rem;">Esquema Visual RAID 5 (Paridad distribuida)</h5>
+                            <div style="display: flex; justify-content: center; gap: 2rem;">
+                                <!-- Disco 1 -->
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                                    <div style="font-weight: bold; font-size: 0.8rem; margin-bottom: 5px;">Disco 1</div>
+                                    <div style="width: 70px; border: 2px solid #8b5cf6; border-radius: 4px; background: white; overflow: hidden; display: flex; flex-direction: column;">
+                                        <div style="background: #e9d5ff; text-align: center; font-size: 0.8rem; padding: 5px; border-bottom: 1px solid #8b5cf6;">Datos A1</div>
+                                        <div style="background: #e9d5ff; text-align: center; font-size: 0.8rem; padding: 5px; border-bottom: 1px solid #8b5cf6;">Datos B1</div>
+                                        <div style="background: #c084fc; color: white; font-weight: bold; text-align: center; font-size: 0.8rem; padding: 5px;">Paridad C</div>
+                                    </div>
+                                </div>
+                                <!-- Disco 2 -->
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                                    <div style="font-weight: bold; font-size: 0.8rem; margin-bottom: 5px;">Disco 2</div>
+                                    <div style="width: 70px; border: 2px solid #8b5cf6; border-radius: 4px; background: white; overflow: hidden; display: flex; flex-direction: column;">
+                                        <div style="background: #e9d5ff; text-align: center; font-size: 0.8rem; padding: 5px; border-bottom: 1px solid #8b5cf6;">Datos A2</div>
+                                        <div style="background: #c084fc; color: white; font-weight: bold; text-align: center; font-size: 0.8rem; padding: 5px; border-bottom: 1px solid #8b5cf6;">Paridad B</div>
+                                        <div style="background: #e9d5ff; text-align: center; font-size: 0.8rem; padding: 5px;">Datos C1</div>
+                                    </div>
+                                </div>
+                                <!-- Disco 3 -->
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                                    <div style="font-weight: bold; font-size: 0.8rem; margin-bottom: 5px;">Disco 3</div>
+                                    <div style="width: 70px; border: 2px solid #8b5cf6; border-radius: 4px; background: white; overflow: hidden; display: flex; flex-direction: column;">
+                                        <div style="background: #c084fc; color: white; font-weight: bold; text-align: center; font-size: 0.8rem; padding: 5px; border-bottom: 1px solid #8b5cf6;">Paridad A</div>
+                                        <div style="background: #e9d5ff; text-align: center; font-size: 0.8rem; padding: 5px; border-bottom: 1px solid #8b5cf6;">Datos B2</div>
+                                        <div style="background: #e9d5ff; text-align: center; font-size: 0.8rem; padding: 5px;">Datos C2</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RAID 10 -->
+                    <div class="sub-card" style="border-top: 5px solid #f59e0b; text-align: left; align-items: flex-start; grid-column: 1 / -1;">
+                        <h4 style="color: #f59e0b;">🔥 RAID 10 (1+0)</h4>
+                        <p style="font-size: 1rem; margin-top: 0.5rem;">Es una combinación de los niveles 1 y 0. Crea un espejo de datos (RAID 1) y luego los divide (RAID 0).</p>
+                        <ul class="check-list" style="margin-top: 1rem; font-size: 0.95rem;">
+                            <li><strong>Ventajas:</strong> Ofrece alto rendimiento y altísima tolerancia a fallos.</li>
+                            <li><strong>Requisitos:</strong> Es la solución más costosa. Requiere un mínimo de <strong>cuatro discos</strong> y solo se aprovecha el 50% de la capacidad total.</li>
+                        </ul>
+                        <div style="margin-top: 1.5rem; background: #fffbeb; padding: 1rem; border-radius: 8px; border: 1px dashed #fcd34d; width: 100%;">
+                            <h5 style="text-align: center; color: #f59e0b; font-size: 0.85rem; margin-bottom: 0.5rem;">Esquema Visual RAID 10 (División de Espejos)</h5>
+                            
+                            <div style="display: flex; justify-content: center; gap: 3rem; align-items: flex-end;">
+                                <!-- Grupo RAID 1 (Espejo 1) -->
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                                    <div style="font-size: 0.75rem; color: #b45309; margin-bottom: 5px; font-weight: bold;">RAID 1 (Espejo A)</div>
+                                    <div style="display: flex; gap: 10px; background: #fef3c7; padding: 10px; border-radius: 6px; border: 1px solid #fde68a;">
+                                        <div style="display: flex; flex-direction: column; align-items: center;">
+                                            <div style="font-size: 0.7rem; margin-bottom: 3px;">Disco 1</div>
+                                            <div style="width: 50px; border: 2px solid #f59e0b; border-radius: 4px; background: white; overflow: hidden; display: flex; flex-direction: column;">
+                                                <div style="background: #fde68a; text-align: center; font-size: 0.75rem; padding: 3px; border-bottom: 1px solid #f59e0b;">Blq 1</div>
+                                                <div style="background: #fde68a; text-align: center; font-size: 0.75rem; padding: 3px;">Blq 3</div>
+                                            </div>
+                                        </div>
+                                        <div style="display: flex; flex-direction: column; align-items: center;">
+                                            <div style="font-size: 0.7rem; margin-bottom: 3px;">Disco 2</div>
+                                            <div style="width: 50px; border: 2px solid #f59e0b; border-radius: 4px; background: white; overflow: hidden; display: flex; flex-direction: column;">
+                                                <div style="background: #fde68a; text-align: center; font-size: 0.75rem; padding: 3px; border-bottom: 1px solid #f59e0b;">Blq 1</div>
+                                                <div style="background: #fde68a; text-align: center; font-size: 0.75rem; padding: 3px;">Blq 3</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Grupo RAID 1 (Espejo 2) -->
+                                <div style="display: flex; flex-direction: column; align-items: center;">
+                                    <div style="font-size: 0.75rem; color: #b45309; margin-bottom: 5px; font-weight: bold;">RAID 1 (Espejo B)</div>
+                                    <div style="display: flex; gap: 10px; background: #fef3c7; padding: 10px; border-radius: 6px; border: 1px solid #fde68a;">
+                                        <div style="display: flex; flex-direction: column; align-items: center;">
+                                            <div style="font-size: 0.7rem; margin-bottom: 3px;">Disco 3</div>
+                                            <div style="width: 50px; border: 2px solid #f59e0b; border-radius: 4px; background: white; overflow: hidden; display: flex; flex-direction: column;">
+                                                <div style="background: #fde68a; text-align: center; font-size: 0.75rem; padding: 3px; border-bottom: 1px solid #f59e0b;">Blq 2</div>
+                                                <div style="background: #fde68a; text-align: center; font-size: 0.75rem; padding: 3px;">Blq 4</div>
+                                            </div>
+                                        </div>
+                                        <div style="display: flex; flex-direction: column; align-items: center;">
+                                            <div style="font-size: 0.7rem; margin-bottom: 3px;">Disco 4</div>
+                                            <div style="width: 50px; border: 2px solid #f59e0b; border-radius: 4px; background: white; overflow: hidden; display: flex; flex-direction: column;">
+                                                <div style="background: #fde68a; text-align: center; font-size: 0.75rem; padding: 3px; border-bottom: 1px solid #f59e0b;">Blq 2</div>
+                                                <div style="background: #fde68a; text-align: center; font-size: 0.75rem; padding: 3px;">Blq 4</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div style="text-align: center; margin-top: 10px; color: #d97706; font-size: 0.8rem; font-weight: bold;">
+                                ⬆️ Unidos mediante RAID 0 (Striping) superior ⬆️
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 5.2 Implementación -->
+            <section class="info-block">
+                <h3>5.2. Implementación de RAID</h3>
+                <p style="font-size: 1.05rem;">Un sistema RAID puede implementarse de dos formas fundamentales:</p>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 1.5rem;">
+                    <!-- Software RAID -->
+                    <div style="background: #f8fafc; padding: 2rem; border-radius: 12px; border: 1px solid #e2e8f0;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+                            <div style="width: 40px; height: 40px; background: #94a3b8; color: white; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 1.5rem;">💻</div>
+                            <h4 style="color: #475569; margin: 0;">RAID por software</h4>
+                        </div>
+                        <p style="font-size: 0.95rem; color: #334155;">El <strong>sistema operativo</strong> es el encargado de gestionar el conjunto de discos de forma lógica (mediante herramientas como Espacios de almacenamiento en Windows o mdadm en Linux).</p>
+                        <p style="font-size: 0.95rem; color: #334155; margin-top: 0.5rem;">✅ Es más económico.<br>⚠️ Consume recursos del procesador (CPU) del equipo principal.</p>
+                    </div>
+
+                    <!-- Hardware RAID -->
+                    <div style="background: #f0fdf4; padding: 2rem; border-radius: 12px; border: 1px solid #bbf7d0;">
+                        <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 1rem;">
+                            <div style="width: 40px; height: 40px; background: #22c55e; color: white; display: flex; align-items: center; justify-content: center; border-radius: 8px; font-size: 1.5rem;">🔌</div>
+                            <h4 style="color: #166534; margin: 0;">RAID por hardware</h4>
+                        </div>
+                        <p style="font-size: 0.95rem; color: #334155;">Se utiliza una <strong>tarjeta controladora específica</strong> (dedicada) que se conecta a la placa base y a los discos duros directamente.</p>
+                        <p style="font-size: 0.95rem; color: #334155; margin-top: 0.5rem;">✅ Es mucho más eficiente y rápido, ya que la gestión del RAID la realiza el procesador independiente que lleva integrado la propia tarjeta.<br>⚠️ Es más costoso.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- ACTIVIDADES -->
+    <div class="content-view" id="activities-view">
+        <button class="close-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Volver al Inicio
+        </button>
+
+        <div class="content-container">
+
+            <!-- LOBBY -->
+            <div id="activities-lobby">
+                <div class="content-header">
+                    <h2>Actividades Prácticas</h2>
+                    <p>Elige una actividad para poner a prueba tus conocimientos de la Unidad 10.</p>
+                </div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;margin-top:1rem;">
+                    <div class="act-lobby-card">
+                        <div class="act-lobby-icon">📝</div>
+                        <h3>Test de Autoevaluación</h3>
+                        <p>Responde preguntas de opción múltiple sobre particiones, copias de seguridad, RAID y más.</p>
+                        <button class="activity-btn go-to-activity" data-target="act-detail-1">¡Vamos a realizarla! 🚀</button>
+                    </div>
+                    <div class="act-lobby-card">
+                        <div class="act-lobby-icon">🔗</div>
+                        <h3>Emparejar Conceptos</h3>
+                        <p>Une cada término técnico con su definición correcta. Las columnas están mezcladas.</p>
+                        <button class="activity-btn go-to-activity" data-target="act-detail-2" style="background:#3b82f6;">¡Vamos a realizarla! 🚀</button>
+                    </div>
+                    <div class="act-lobby-card">
+                        <div class="act-lobby-icon">✍️</div>
+                        <h3>Completar las Frases</h3>
+                        <p>Selecciona la palabra técnica correcta en cada hueco del texto del temario.</p>
+                        <button class="activity-btn go-to-activity" data-target="act-detail-3" style="background:#8b5cf6;">¡Vamos a realizarla! 🚀</button>
+                    </div>
+                    <div class="act-lobby-card">
+                        <div class="act-lobby-icon">🎮</div>
+                        <h3>El Ahorcado del Técnico</h3>
+                        <p>Adivina términos informáticos letra a letra usando las pistas. ¡6 intentos por palabra!</p>
+                        <button class="activity-btn go-to-activity" data-target="act-detail-4" style="background:#f59e0b;">¡Vamos a realizarla! 🚀</button>
+                    </div>
+                    <div class="act-lobby-card">
+                        <div class="act-lobby-icon">🔢</div>
+                        <h3>Ordena los Pasos</h3>
+                        <p>¿Conoces el orden correcto? Coloca los pasos técnicos en su secuencia lógica adecuada.</p>
+                        <button class="activity-btn go-to-activity" data-target="act-detail-5" style="background:#10b981;">¡Vamos a realizarla! 🚀</button>
+                    </div>
+                    <div class="act-lobby-card">
+                        <div class="act-lobby-icon">⚖️</div>
+                        <h3>Verdadero o Falso</h3>
+                        <p>Demuestra lo que sabes con este desafío rápido de afirmaciones sobre el temario.</p>
+                        <button class="activity-btn go-to-activity" data-target="act-detail-6" style="background:#ec4899;">¡Vamos a realizarla! 🚀</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- DETALLE 1: TEST -->
+            <div id="act-detail-1" class="act-detail" style="display:none;">
+            <button class="back-to-lobby activity-btn btn-secondary" style="margin-bottom:2rem;">← Volver a Actividades</button>
+            <section class="info-block activity-block">
+                <h3>📝 1. Test de Autoevaluación</h3>
+                <p style="font-size: 1rem; margin-bottom: 1.5rem; color: #475569;">Responde a las siguientes preguntas sobre la Unidad 10.</p>
+                <div id="test-container" class="test-container"></div>
+                <div style="display: flex; gap: 1rem; align-items: center; margin-top: 2rem; flex-wrap: wrap;">
+                    <button id="btn-check-test" class="activity-btn">Corregir Test</button>
+                    <button id="btn-print-test" class="activity-btn" style="background:#64748b; display:none;">🖨️ Generar PDF</button>
+                    <button id="btn-next-round-test" class="activity-btn" style="background:#22c55e; display:none;">Siguiente Ronda →</button>
+                    <div id="test-result" class="result-msg"></div>
+                </div>
+            </section>
+            </div>
+
+            <!-- DETALLE 2: EMPAREJAR -->
+            <div id="act-detail-2" class="act-detail" style="display:none;">
+            <button class="back-to-lobby activity-btn btn-secondary" style="margin-bottom:2rem;">← Volver a Actividades</button>
+            <section class="info-block activity-block">
+                <h3>🔗 2. Emparejar Conceptos</h3>
+                <p style="font-size: 1rem; margin-bottom: 1.5rem; color: #475569;">Haz clic en un término de la izquierda y luego en su definición correspondiente a la derecha.</p>
+                <div class="match-container">
+                    <div class="match-col" id="match-terms"></div>
+                    <div class="match-col" id="match-defs"></div>
+                </div>
+                <div style="display: flex; gap: 1rem; align-items: center; margin-top: 2rem;">
+                    <button id="btn-reset-match" class="activity-btn btn-secondary">Reiniciar Juego</button>
+                    <div id="match-result" class="result-msg"></div>
+                </div>
+            </section>
+            </div>
+
+            <!-- DETALLE 3: COMPLETAR -->
+            <div id="act-detail-3" class="act-detail" style="display:none;">
+            <button class="back-to-lobby activity-btn btn-secondary" style="margin-bottom:2rem;">← Volver a Actividades</button>
+            <section class="info-block activity-block">
+                <h3>✍️ 3. Completar las Frases</h3>
+                <p style="font-size: 1rem; margin-bottom: 1.5rem; color: #475569;">Selecciona la palabra correcta en cada menú desplegable para que el texto tenga sentido.</p>
+                <div id="fill-container" class="fill-text" style="font-size: 1.1rem; line-height: 2.2;">
+                    <!-- JS will inject paragraphs with <select> -->
+                </div>
+                <div style="display: flex; gap: 1rem; align-items: center; margin-top: 2rem;">
+                    <button id="btn-check-fill" class="activity-btn">Verificar Frases</button>
+                    <div id="fill-result" class="result-msg"></div>
+                </div>
+            </section>
+            </div>
+
+            <!-- DETALLE 4: AHORCADO -->
+            <div id="act-detail-4" class="act-detail" style="display:none;">
+            <button class="back-to-lobby activity-btn btn-secondary" style="margin-bottom:2rem;">← Volver a Actividades</button>
+            <section class="info-block activity-block">
+                <h3>🎮 4. El Ahorcado del Técnico</h3>
+                <p style="font-size: 1rem; margin-bottom: 1.5rem; color: #475569;">Adivina el término técnico utilizando las pistas antes de quedarte sin intentos.</p>
+                
+                <div class="hangman-game">
+                    <div class="hangman-top">
+                        <div class="hangman-graphics">
+                            <div class="lives-text">Intentos restantes: <span id="hangman-lives" style="font-weight: bold; color: #ef4444; font-size: 1.5rem;">6</span></div>
+                            <div id="hangman-drawing" style="font-size: 2.5rem; margin-top: 10px; letter-spacing: 5px;">🟢🟢🟢🟢🟢🟢</div>
+                        </div>
+                        <div class="hangman-clue-box">
+                            <h4 style="color: #64748b; font-size: 0.9rem; text-transform: uppercase;">Pista:</h4>
+                            <p id="hangman-clue" style="font-size: 1.2rem; font-weight: 600; color: #1e293b;">...</p>
+                        </div>
+                    </div>
+                    
+                    <div id="hangman-word" class="hangman-word-container">
+                        <!-- Letters go here -->
+                    </div>
+
+                    <div id="hangman-keyboard" class="hangman-keyboard">
+                        <!-- QWERTY injected by JS -->
+                    </div>
+                    
+                    <div style="text-align: center; margin-top: 2rem;">
+                        <button id="btn-next-hangman" class="activity-btn" style="display: none;">Siguiente Palabra</button>
+                    </div>
+                </div>
+            </section>
+            </div>
+
+            <!-- DETALLE 5: ORDENAR PASOS -->
+            <div id="act-detail-5" class="act-detail" style="display:none;">
+                <button class="back-to-lobby activity-btn btn-secondary" style="margin-bottom:2rem;">← Volver a Actividades</button>
+                <section class="info-block activity-block">
+                    <h3>🔢 5. Ordena los Pasos</h3>
+                    <p style="font-size: 1rem; margin-bottom: 1.5rem; color: #475569;">Haz clic en los pasos para moverlos arriba o abajo hasta conseguir el orden correcto del proceso.</p>
+                    
+                    <div id="sort-task-desc" style="background: #f1f5f9; padding: 1rem; border-radius: 8px; margin-bottom: 1.5rem; font-weight: 600; color: #334155; border-left: 4px solid #10b981;">
+                        Proceso: Instalación de un controlador de hardware
+                    </div>
+
+                    <div id="sort-container" class="sort-list-container">
+                        <!-- Items injected by JS -->
+                    </div>
+
+                    <div style="display: flex; gap: 1rem; align-items: center; margin-top: 2rem;">
+                        <button id="btn-check-sort" class="activity-btn">Verificar Orden</button>
+                        <button id="btn-next-sort" class="activity-btn" style="display:none; background:#22c55e;">Siguiente Proceso</button>
+                        <div id="sort-result" class="result-msg"></div>
+                    </div>
+                </section>
+            </div>
+
+            <!-- DETALLE 6: VERDADERO O FALSO -->
+            <div id="act-detail-6" class="act-detail" style="display:none;">
+                <button class="back-to-lobby activity-btn btn-secondary" style="margin-bottom:2rem;">← Volver a Actividades</button>
+                <section class="info-block activity-block">
+                    <h3>⚖️ 6. Verdadero o Falso</h3>
+                    <p style="font-size: 1rem; margin-bottom: 1.5rem; color: #475569;">Lee la afirmación y decide si es correcta o falsa. ¡Cuidado, solo tienes 3 vidas por ronda!</p>
+                    
+                    <div class="tf-game-container">
+                        <div class="tf-header">
+                            <div class="tf-stats">
+                                <span>Vidas: <span id="tf-lives" style="color:#ef4444; font-weight:bold;">❤❤❤</span></span>
+                                <span>Progreso: <span id="tf-progress">1/8</span></span>
+                            </div>
+                        </div>
+
+                        <div class="tf-card">
+                            <p id="tf-statement">Cargando afirmación...</p>
+                        </div>
+
+                        <div class="tf-controls">
+                            <button id="btn-tf-true" class="tf-btn tf-true">VERDADERO</button>
+                            <button id="btn-tf-false" class="tf-btn tf-false">FALSO</button>
+                        </div>
+
+                        <div id="tf-explanation" class="tf-explanation" style="display:none;"></div>
+                        
+                        <div style="text-align: center; margin-top: 1.5rem;">
+                            <button id="btn-tf-next" class="activity-btn" style="display:none;">Continuar →</button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- SECTION: PRÁCTICAS -->
+    <div class="content-view" id="practicas-view">
+        <button class="close-btn">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="19" y1="12" x2="5" y2="12"></line>
+                <polyline points="12 19 5 12 12 5"></polyline>
+            </svg>
+            Volver al Inicio
+        </button>
+
+        <button id="btn-show-solutions" class="close-btn" style="top: 6rem; background: #334155; color: white; border: none;">
+            🔑 Ver Soluciones
+        </button>
+
+        <div class="content-container">
+            <div class="content-header">
+                <h2>Enunciados de Prácticas</h2>
+                <p>Propuestas de trabajo práctico para consolidar los conocimientos de la Unidad 10.</p>
+            </div>
+
+            <!-- PRÁCTICA 1: RAID -->
+            <section class="info-block">
+                <div class="practica-title-wrapper">
+                    <div class="practica-num">1</div>
+                    <h3 style="margin: 0;">Diseño y Cálculo de Sistemas RAID</h3>
+                </div>
+                
+                <p><strong>Objetivo:</strong> Dimensionar correctamente un sistema de almacenamiento redundante según las necesidades de una empresa.</p>
+                
+                <div class="alert alert-info" style="margin-top: 1.5rem;">
+                    <strong>Enunciado:</strong> Una empresa de edición de vídeo necesita un servidor con las siguientes características:
+                    <ul style="margin-top: 0.5rem;">
+                        <li>Capacidad mínima de almacenamiento útil: <strong>16 TB</strong>.</li>
+                        <li>Debe tolerar el fallo de al menos <strong>un disco físico</strong> sin pérdida de datos.</li>
+                        <li>Se busca un alto rendimiento en lectura y escritura.</li>
+                    </ul>
+                </div>
+
+                <div class="task-box">
+                    <h4>Tarea a realizar:</h4>
+                    <p>Calcula cuántos discos de <strong>4 TB</strong> serían necesarios y qué capacidad total útil tendríamos en los siguientes casos:</p>
+                    <ol class="practica-list" style="line-height: 1.8;">
+                        <li>Utilizando un sistema <strong>RAID 1</strong>.</li>
+                        <li>Utilizando un sistema <strong>RAID 5</strong>.</li>
+                        <li>Utilizando un sistema <strong>RAID 10</strong>.</li>
+                        <li>¿Cuál de las tres opciones recomendarías a la empresa y por qué?</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- PRÁCTICA 2: BACKUP -->
+            <section class="info-block">
+                <div class="practica-title-wrapper">
+                    <div class="practica-num" style="background: #3b82f6;">2</div>
+                    <h3 style="margin: 0;">Plan de Copias de Seguridad (Regla 3-2-1)</h3>
+                </div>
+                
+                <p><strong>Objetivo:</strong> Diseñar un protocolo de seguridad que garantice la integridad de los datos ante cualquier desastre.</p>
+                
+                <div class="alert alert-success" style="background: #f0fdf4; border-left-color: #22c55e; color: #166534;">
+                    <strong>Enunciado:</strong> Una pequeña academia de formación tiene 2 servidores locales con los expedientes de los alumnos (unos 500 GB en total). El director te pide un plan de backup profesional.
+                </div>
+
+                <div class="task-box blue">
+                    <h4 style="color: #1e3a8a;">Tarea a realizar:</h4>
+                    <p>Diseña el plan basándote en la regla <strong>3-2-1</strong> detallando:</p>
+                    <ul class="practica-list" style="line-height: 1.8;">
+                        <li><strong>3 Copias:</strong> ¿Dónde estará el original y dónde las otras dos copias?</li>
+                        <li><strong>2 Soportes:</strong> ¿Qué tecnologías usarás? (Ej: Disco externo, NAS, Cintas, Nube...).</li>
+                        <li><strong>1 Off-site:</strong> ¿Cómo garantizarás que una copia esté fuera de la academia?</li>
+                        <li><strong>Frecuencia:</strong> Indica qué días y horas se realizarán las copias Completas e Incrementales.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- PRÁCTICA 3: DRIVERS -->
+            <section class="info-block">
+                <div class="practica-title-wrapper">
+                    <div class="practica-num" style="background: #f59e0b;">3</div>
+                    <h3 style="margin: 0;">Identificación de Hardware Desconocido</h3>
+                </div>
+                
+                <p><strong>Objetivo:</strong> Localizar controladores específicos cuando el sistema no reconoce automáticamente un dispositivo.</p>
+                
+                <div class="task-box amber">
+                    <h4 style="color: #92400e;">Tarea a realizar:</h4>
+                    <p>Simula el proceso de búsqueda de un driver "rebelde" en Windows:</p>
+                    <ol class="practica-list" style="line-height: 1.8;">
+                        <li>Abre el <strong>Administrador de dispositivos</strong> (<code>devmgmt.msc</code>).</li>
+                        <li>Localiza un dispositivo (puedes usar uno que ya funcione como ejemplo).</li>
+                        <li>Entra en <em>Propiedades -> Detalles</em> y busca el <strong>Id. de hardware</strong>.</li>
+                        <li>Copia la cadena que contiene el <strong>VEN_XXXX</strong> (Vendor) y <strong>DEV_XXXX</strong> (Device).</li>
+                        <li>Busca en una base de datos online (como <em>pcidatabase.com</em> o similar) a qué fabricante y modelo corresponde.</li>
+                        <li>Redacta un breve informe con los datos encontrados y el enlace directo a la web oficial de descarga del driver.</li>
+                    </ol>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- MODAL PARA CONTRASEÑA -->
+    <div id="password-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h3>🔐 Acceso restringido</h3>
+            <p>Introduce la contraseña para ver las soluciones de las prácticas.</p>
+            <input type="password" id="input-solution-pass" placeholder="Contraseña..." class="modal-input">
+            <div style="display: flex; gap: 1rem; justify-content: center; margin-top: 1.5rem;">
+                <button id="btn-cancel-pass" class="activity-btn btn-secondary">Cancelar</button>
+                <button id="btn-submit-pass" class="activity-btn">Verificar</button>
+            </div>
+            <p id="pass-error-msg" style="color: #ef4444; font-size: 0.85rem; margin-top: 1rem; display: none;">❌ Contraseña incorrecta. Botón bloqueado.</p>
+        </div>
+    </div>
+
+    <!-- MODAL PARA SOLUCIONES -->
+    <div id="solutions-modal" class="modal-overlay">
+        <div class="modal-content solutions-content">
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #e2e8f0; padding-bottom: 1rem; margin-bottom: 1.5rem;">
+                <h3 style="margin: 0;">✅ Soluciones Sugeridas</h3>
+                <button id="btn-close-solutions" style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
+            </div>
+            
+            <div class="solution-item">
+                <h4>Práctica 1: RAID</h4>
+                <p><strong>RAID 1:</strong> 16 discos (8 pares espejo de 4TB cada uno).</p>
+                <p><strong>RAID 5:</strong> 5 discos (4 para datos + 1 paridad). Capacidad útil: 16TB.</p>
+                <p><strong>RAID 10:</strong> 8 discos (4 pares espejo, divididos en RAID 0). Capacidad útil: 16TB.</p>
+                <p><strong>Recomendación:</strong> RAID 5 por ahorro de costes o RAID 10 por mayor rendimiento y redundancia crítica.</p>
+            </div>
+
+            <div class="solution-item">
+                <h4>Práctica 2: Backup 3-2-1</h4>
+                <p><strong>3 Copias:</strong> Servidor Original + Backup Local (NAS) + Backup Nube.</p>
+                <p><strong>2 Soportes:</strong> Discos HDD en servidor/NAS y Almacenamiento de Objetos en la nube.</p>
+                <p><strong>1 Off-site:</strong> Backup en la nube (AWS, Azure) o llevarse una unidad física semanalmente.</p>
+                <p><strong>Frecuencia:</strong> Diaria incremental (20:00h) y semanal completa (Viernes 22:00h).</p>
+            </div>
+
+            <div class="solution-item">
+                <h4>Práctica 3: Drivers</h4>
+                <p><strong>Ejemplo:</strong> Buscando <code>VEN_8086&DEV_15B8</code>.</p>
+                <p>Fabricante: Intel Corporation. Dispositivo: Ethernet Connection (2) I219-V.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="main.js"></script>
+    <script src="activities.js"></script>
+</body>
+
+</html>
